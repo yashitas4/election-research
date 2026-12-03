@@ -244,6 +244,9 @@ details.profile:not([open]) > summary::after{content:"▸ show"}
 .psrc{font-size:.84rem;color:var(--ink-2);margin-top:14px;max-width:none}
 .psrc a{overflow-wrap:anywhere}
 
+#deckimg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule);touch-action:pan-y}
+.decktitle{font-weight:700;margin:.6em 0 0;max-width:none}
+
 /* interaction */
 .hint{font-size:.9rem;color:var(--ink-2);margin:.1em 0 .7em;max-width:none}
 .hint::before{content:"☝ ";}
@@ -293,6 +296,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
     <li><a href="#robeson">Robeson</a></li>
     <li><a href="#cambria">Cambria</a></li>
     <li><a href="#macomb">Macomb</a></li>
+    <li><a href="#slides">Presentation</a></li>
     <li><a href="#summary">Summary</a></li>
     <li><a href="#sources">Sources</a></li>
    </ul>
@@ -594,6 +598,17 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
     </div>
   </div>
  </div>
+</section>
+
+<section id="slides" aria-labelledby="slides-h">
+  <h2 id="slides-h">Presentation</h2>
+  <p>The 18-slide research briefing. Use the arrows, the slider or the keyboard arrow keys, or swipe on a phone.</p>
+  <div class="fig" id="deck" tabindex="0" role="group" aria-label="Slide viewer">
+    <img id="deckimg" src="slides/01.jpg" width="1600" height="900" alt="">
+    <p class="decktitle" id="decktitle" aria-live="polite"></p>
+    <div id="deckctl"></div>
+    <p class="src"><a href="https://yashitas4.github.io/election-research/slides/three-flipper-counties.pdf">Open all slides as a PDF</a>. Photos from Wikimedia Commons, cropped: <a href="https://commons.wikimedia.org/wiki/File:Robeson_County_Courthouse,_Lumberton_NC_close_view.jpg">Robeson County Courthouse</a>, Kenneth C. Zirkel (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Cambria_County_Court_House,_Ebensburg,_Pennsylvania_(33982633620).jpg">Cambria County Court House</a>, Tony Webster (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Mount_Clemens,_MI_Skyline.jpg">Mount Clemens</a>, WeaponizingArchitecture (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+  </div>
 </section>
 
 <section id="fixes" aria-labelledby="fixes-h">
@@ -1256,6 +1271,40 @@ raceFig("f14",[
     var src=h("p","psrc");src.innerHTML="Sources: people, ages, race, education, income and housing from the Census Bureau's American Community Survey, 2024 1-year estimates, via <a href=\""+d.cr+"\">Census Reporter</a> (margins of error apply; race groups other than Hispanic are non-Hispanic). Voters and districts: "+d.vsrc+".";
     host.appendChild(src);
   });
+})();
+
+/* ---------- Presentation viewer ---------- */
+(function(){
+  var SL=[
+   ["Three Flipper Counties","Cover. Main takeaway: all three counties moved back from 2024, but only Robeson moved sharply from 2022. What changed there: more Democratic votes and fewer Republican ones."],
+   ["What changed since 2022","Robeson moved 18.1 points toward Democrats, Cambria 3.6 toward Democrats and Macomb 1.6 toward Republicans. The Republican edge in Robeson's U.S. Senate vote was 127 votes."],
+   ["Why did this happen?","Four explanations: votes cast, midterm habit, local names and reported local issues. County totals cannot prove why."],
+   ["How the research was done","Official election results, voter registration files, Census survey data, local news reports, and corrections and limits."],
+   ["The three counties","Photos with population and registered voters: Robeson 118,624 people and 78,440 voters; Cambria 130,108 and 86,151; Macomb 886,175 and 734,542."],
+   ["Eighteen years of margins","Line chart of winning margins from 2008 to 2026. The same numbers are in Figure 1 on this page."],
+   ["Presidential vote share","Line charts of Republican and Democratic share, 2008 to 2024. The same numbers are in Figure 2 on this page."],
+   ["Only Robeson broke the pattern","Arrows from 2022 to 2026. Robeson R +18.5 to R +0.4; Cambria R +17.0 to R +13.4; Macomb D +5.2 to D +3.6."],
+   ["Votes cast and turnout","Votes by party in 2022 and 2026, and 2026 turnout. The same numbers are in Figures 5 and 6 on this page."],
+   ["Registration was a weak guide","Robeson registration from 2012 to 2026, and registration compared with the vote. See Figures 8 and 9 on this page."],
+   ["Voters split their tickets","Sheriff Wilkins 74.6% and Cooper 48.6% in Robeson; Burns 58.4% in District 72 and Shapiro 42.4% in Cambria; Hackel 61.4% and Benson 51.0% in Macomb."],
+   ["Robeson: the largest swing","Courthouse photo and 2026 results by race. The same numbers are in Figure 10 on this page."],
+   ["Cambria: still Republican","Courthouse photo, 2026 results by race, and Burns compared with the top Democrat. See Figures 11 and 12 on this page."],
+   ["Macomb: a split ticket again","Mount Clemens photo and 2026 results by race. The same numbers are in Figure 14 on this page."],
+   ["Three different counties","Race and ethnicity, age, education, income and poverty. The same figures, apart from poverty, are charted in the county profiles; poverty is under More facts."],
+   ["How firm are the results?","Official: Robeson and Macomb. Settled: the Senate District 24 recount. Open when last reported: Robeson Commission District 6. Still to confirm: Cambria's certified totals."],
+   ["What this means","Use the last midterm as the baseline, look past registration, do not read 2026 as a forecast, use precinct data next, and recheck open items."],
+   ["Sources","Election offices, registration files, Census survey data, Wikipedia tables and local reporting."]
+  ];
+  var img=document.getElementById("deckimg"),ti=document.getElementById("decktitle"),deck=document.getElementById("deck"),cur=0;
+  if(!img)return;
+  function src(i){return "slides/"+(i<9?"0":"")+(i+1)+".jpg";}
+  var sc=scrubber(document.getElementById("deckctl"),{n:18,labels:SL.map(function(_,i){return (i+1)+"/18";}),value:0,unit:"slide",aria:"Choose a slide",onChange:function(i){
+    cur=i;img.src=src(i);img.alt="Slide "+(i+1)+": "+SL[i][0]+". "+SL[i][1];ti.textContent="Slide "+(i+1)+" of 18: "+SL[i][0];
+    if(i>0&&i<17)(new Image()).src=src(i+1);
+  }});
+  deck.addEventListener("keydown",function(e){if(e.target!==deck)return;if(e.key==="ArrowRight"){e.preventDefault();sc.set(cur+1);}if(e.key==="ArrowLeft"){e.preventDefault();sc.set(cur-1);}});
+  var x0=null;img.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+  img.addEventListener("touchend",function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)sc.set(cur+(d<0?1:-1));});
 })();
 })();
 </script>
