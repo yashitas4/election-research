@@ -5,21 +5,18 @@
 <title>Three Flipper Counties</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Robeson (N.C.), Cambria (Pa.) and Macomb (Mich.) voted for Obama, then Trump three times. What happened in 2026, with every figure linked to its source.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Layout: a large-print voter guide. Each county owns a color band; red and blue only ever mean Republican and Democrat. Every figure has a one-line takeaway above it and a source line below it. */
 :root{
   --page:#f3f4f7; --surface:#ffffff; --ink:#111418; --ink-2:#39404b; --rule:#cfd5de; --band:#e8ebf0; --track:#e1e5ec;
   --rep:#b8262b; --rep-soft:#f8dcdb; --rep-text:#9e1f24;
   --dem:#1b5fb5; --dem-soft:#d9e6f8; --dem-text:#164f98;
-  --other:#9aa2ae; --una:#c79a1e;
+  --other:#68717d; --una:#c79a1e;
   --ok:#0f6b3f; --ok-bg:#dcf1e5; --warn:#8a4e00; --warn-bg:#fdecd0;
   --rob:#0b7a57; --rob-soft:#dff2ea; --cam:#b45309; --cam-soft:#fbead6; --mac:#5b45c9; --mac-soft:#e9e5fb;
-  --hero:#14213d; --hero-ink:#ffffff; --hero-2:#c9d3e6;
-  --display:"Public Sans","Segoe UI",system-ui,sans-serif;
-  --body:"Atkinson Hyperlegible",Verdana,"Segoe UI",system-ui,sans-serif;
+  --hero:#14213d; --hero-ink:#ffffff; --hero-2:#c9d3e6; --on:#ffffff;
+  --display:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
@@ -30,7 +27,7 @@
     --other:#6b7380; --una:#d9ae3a;
     --ok:#6fd3a0; --ok-bg:#12301f; --warn:#f2b866; --warn-bg:#3a2a10;
     --rob:#3ccc9a; --rob-soft:#11302a; --cam:#f39a45; --cam-soft:#3a2711; --mac:#a99cf4; --mac-soft:#262048;
-    --hero:#0b1529; --hero-ink:#ffffff; --hero-2:#b9c4da; color-scheme:dark;
+    --hero:#0b1529; --hero-ink:#ffffff; --hero-2:#b9c4da; --on:#101216; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
@@ -40,7 +37,7 @@
   --other:#6b7380; --una:#d9ae3a;
   --ok:#6fd3a0; --ok-bg:#12301f; --warn:#f2b866; --warn-bg:#3a2a10;
   --rob:#3ccc9a; --rob-soft:#11302a; --cam:#f39a45; --cam-soft:#3a2711; --mac:#a99cf4; --mac-soft:#262048;
-  --hero:#0b1529; --hero-ink:#ffffff; --hero-2:#b9c4da; color-scheme:dark;
+  --hero:#0b1529; --hero-ink:#ffffff; --hero-2:#b9c4da; --on:#101216; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{font-size:20px;scroll-behavior:smooth}
@@ -72,11 +69,11 @@ a:hover{text-decoration-thickness:3px}
 .hero p{color:var(--hero-2);font-size:1.12rem}
 .hero .lede{color:var(--hero-ink);font-size:1.3rem;margin-top:.5em}
 .flags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-.flags span{font-weight:700;padding:6px 14px;border-radius:999px;color:#fff;font-size:.95rem}
+.flags span{font-weight:700;padding:6px 14px;border-radius:999px;color:var(--on);font-size:.95rem}
 .hero nav ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .hero nav a{display:inline-block;padding:7px 15px;border-radius:999px;text-decoration:none;font-weight:700;color:var(--hero-ink);border:2px solid rgba(255,255,255,.35)}
 .hero nav a:hover{background:rgba(255,255,255,.12)}
-.hero :focus-visible{outline-color:#fff}
+.hero :focus-visible{outline-color:var(--on)}
 
 main{padding-block:10px 60px}
 section{margin-top:52px}
@@ -114,7 +111,7 @@ table.grid{border-collapse:separate;border-spacing:4px;width:100%;min-width:640p
 table.grid th{font-size:.82rem;font-weight:700;color:var(--ink-2);padding:2px 4px;text-align:center}
 table.grid th small{display:block;font-weight:400;font-size:.74rem}
 table.grid th[scope=row]{text-align:left;font-size:1rem;color:var(--c);white-space:nowrap;padding-right:8px}
-table.grid td{text-align:center;font-weight:800;font-size:.95rem;padding:12px 2px;border-radius:7px;color:#fff;font-family:var(--display)}
+table.grid td{text-align:center;font-weight:800;font-size:.95rem;padding:12px 2px;border-radius:7px;color:var(--on);font-family:var(--display)}
 table.grid td.R{background:var(--rep)} table.grid td.D{background:var(--dem)}
 table.grid td.na{background:var(--band);color:var(--ink-2);font-weight:400;font-family:var(--body);font-size:.82rem}
 
@@ -162,7 +159,7 @@ table.grid td.na{background:var(--band);color:var(--ink-2);font-weight:400;font-
 .hb .lab{font-weight:700}
 .hb .lab small{display:block;font-weight:400;color:var(--ink-2);font-size:.8rem}
 .htrack{height:34px;background:var(--track);border-radius:6px;position:relative}
-.hfill{height:100%;border-radius:6px;background:var(--c);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:800;font-family:var(--display)}
+.hfill{height:100%;border-radius:6px;background:var(--c);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:var(--on);font-weight:800;font-family:var(--display)}
 @media (max-width:520px){.hb{grid-template-columns:1fr}}
 
 /* stacked 100% bars */
@@ -171,7 +168,7 @@ table.grid td.na{background:var(--band);color:var(--ink-2);font-weight:400;font-
 .srow .lab{font-size:.95rem;font-weight:700;line-height:1.25}
 .srow .lab small{display:block;font-weight:400;color:var(--ink-2);font-size:.8rem}
 .sbar{display:flex;height:36px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
-.sbar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.84rem;color:#fff;white-space:nowrap;overflow:hidden;min-width:0}
+.sbar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.84rem;color:var(--on);white-space:nowrap;overflow:hidden;min-width:0}
 .sbar .D{background:var(--dem)} .sbar .R{background:var(--rep)} .sbar .O{background:var(--other)} .sbar .U{background:var(--una);color:#1b1400}
 .sgroup{font-family:var(--display);font-weight:800;color:var(--c);margin-top:10px}
 @media (max-width:560px){.srow{grid-template-columns:1fr}}
@@ -188,10 +185,10 @@ table.data td small{display:block;color:var(--ink-2);font-size:.82rem}
 
 /* county sections */
 .county{border-radius:16px;overflow:hidden;border:2px solid var(--c);background:var(--surface)}
-.chead{background:var(--c);color:#fff;padding:20px 22px}
-.chead .eyebrow{color:rgba(255,255,255,.85)}
-.chead h2{color:#fff;margin:4px 0 0}
-.chead p{color:#fff;font-size:1.08rem;margin:.6em 0 0}
+.chead{background:var(--c);color:var(--on);padding:20px 22px}
+.chead .eyebrow{color:var(--on)}
+.chead h2{color:var(--on);margin:4px 0 0}
+.chead p{color:var(--on);font-size:1.08rem;margin:.6em 0 0}
 .cbody{padding:6px 22px 24px;background:linear-gradient(var(--cs),var(--cs)) top/100% 0 no-repeat}
 .cbody .fig{border-color:var(--rule)}
 .facts{padding-left:1.15em} .facts li{margin:.5em 0}
@@ -213,7 +210,7 @@ h3.sub{margin:26px 0 6px}
 .srclist{columns:2 320px;column-gap:28px;padding-left:1.1em;font-size:.92rem}
 .srclist li{break-inside:avoid;margin:.35em 0;overflow-wrap:anywhere}
 /* county profiles */
-:root{--k1:#6d4fa3;--k2:#b9770e;--k3:#2e8a6a;--k4:#c0507a;--k5:#4f6d7a;--k6:#8c939d;--k7:#9a7b3c;--k8:#3d7fa8}
+:root{--k1:#6d4fa3;--k2:#8f5b08;--k3:#237455;--k4:#c0507a;--k5:#4f6d7a;--k6:#6b727d;--k7:#9a7b3c;--k8:#3d7fa8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--k1:#a98fe0;--k2:#e8a94a;--k3:#5cc79f;--k4:#ea86ab;--k5:#8fb0bf;--k6:#9aa2ae;--k7:#d1b06a;--k8:#7cb7dc}}
 :root[data-theme="dark"]{--k1:#a98fe0;--k2:#e8a94a;--k3:#5cc79f;--k4:#ea86ab;--k5:#8fb0bf;--k6:#9aa2ae;--k7:#d1b06a;--k8:#7cb7dc}
 details.profile{margin-top:20px;border:2px solid var(--c);border-radius:14px;background:var(--surface);overflow:hidden}
@@ -231,7 +228,7 @@ details.profile:not([open]) > summary::after{content:"▸ show"}
 .pgrid > div{min-width:0}
 .pbody h4{font-family:var(--display);font-size:1.05rem;margin:18px 0 8px}
 .pseg{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
-.pseg div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.8rem;white-space:nowrap;overflow:hidden;min-width:0}
+.pseg div{display:flex;align-items:center;justify-content:center;color:var(--on);font-weight:800;font-size:.8rem;white-space:nowrap;overflow:hidden;min-width:0}
 .plegend{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 14px;font-size:.9rem}
 .plegend li{display:flex;align-items:center;gap:7px;max-width:none}
 .plegend i{flex:0 0 14px;height:14px;border-radius:3px;background:var(--k)}
@@ -251,7 +248,7 @@ details.profile:not([open]) > summary::after{content:"▸ show"}
 .hint::before{content:"☝ ";}
 .scrub{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
 .scrub input{flex:1;min-width:0;accent-color:var(--ink);height:34px;cursor:pointer}
-.scrub button{font:inherit;font-weight:800;border:2px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 14px;cursor:pointer;line-height:1.3}
+.scrub button{font:inherit;font-weight:700;border:2px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 14px;cursor:pointer;line-height:1.3}
 .scrub button:hover{border-color:var(--ink)}
 .scrub .now{font-family:var(--display);font-weight:900;font-size:1.3rem;min-width:3.4em;text-align:center}
 .readout{background:var(--band);border-radius:10px;padding:12px 16px;margin-top:10px;font-size:1rem;line-height:1.5;min-height:3.2em}
@@ -266,7 +263,7 @@ table.grid td.sel{outline:4px solid var(--ink);outline-offset:1px}
 table.grid thead th.sel{background:var(--ink);color:var(--surface);border-radius:6px}
 table.grid thead th.sel small{color:var(--surface)}
 .atrack{position:relative;height:30px;background:var(--track);border-radius:6px}
-.abar{position:absolute;left:0;top:3px;bottom:3px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-weight:800;font-size:.84rem;white-space:nowrap;overflow:hidden}
+.abar{position:absolute;left:0;top:3px;bottom:3px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:var(--on);font-weight:800;font-size:.84rem;white-space:nowrap;overflow:hidden}
 .chart3,.chart12,#f2{position:relative}
 footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:14px}
 </style>
@@ -275,9 +272,10 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
 
 <header class="hero">
  <div class="wrap">
-  <p class="eyebrow">2026 midterm results · every figure re-checked November 19, 2026</p>
+  <p class="eyebrow">2026 midterm results · updated December 3, 2026</p>
   <h1>Three Flipper Counties</h1>
-  <p class="lede">Three counties voted for Barack Obama, then for Donald Trump three times in a row. Here is what they did in the November 3, 2026 election, explained in plain language.</p>
+  <p class="lede"><b>Main takeaway:</b> all three counties moved back from their 2024 Republican highs in 2026, but measured against the 2022 midterm only Robeson moved sharply.</p>
+  <p>Robeson, Cambria and Macomb each voted for Barack Obama at least once, then for Donald Trump three times. This page explains what they did on November 3, 2026.</p>
   <div class="flags" aria-label="The three counties">
     <span style="background:var(--rob)">Robeson County, N.C.</span>
     <span style="background:var(--cam)">Cambria County, Pa.</span>
@@ -307,9 +305,9 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
   <h2 id="start-h">Read this first</h2>
   <div class="readme">
     <div class="card" style="--c:var(--rep)"><h3>What a margin is</h3><p>How far ahead the winner was, in percentage points. <span class="r">R +5</span> means the Republican got 5 points more than the Democrat. <span class="d">D +5</span> means the Democrat did.</p></div>
-    <div class="card" style="--c:var(--dem)"><h3>Why midterms matter</h3><p>A midterm is an election between presidential years (2018, 2022, 2026). The fairest test of 2026 is to compare it with the last midterm, 2022, not with the 2024 presidential race.</p></div>
-    <div class="card" style="--c:var(--una)"><h3>Split tickets</h3><p>Voting for a Democrat in one race and a Republican in another on the same ballot. All three counties do this a lot.</p></div>
-    <div class="card" style="--c:var(--ok)"><h3>How we checked</h3><p>Every number was matched to an official results page, a local news report or a reference table. Each figure links to its source. Anything we could not confirm was left out.</p></div>
+    <div class="card" style="--c:var(--dem)"><h3>Why midterms matter</h3><p>A midterm is an election between presidential years (2018, 2022, 2026). A fairer test of 2026 is to compare it with the last midterm, 2022, not with the 2024 presidential race.</p></div>
+    <div class="card" style="--c:var(--una)"><h3>Split tickets</h3><p>Voting for a Democrat in one race and a Republican in another on the same ballot. It happened in all three counties in 2026.</p></div>
+    <div class="card" style="--c:var(--ok)"><h3>How we checked</h3><p>Figures come from official results, voter records, Census survey estimates, local news and Wikipedia reference tables, and each figure links to its sources. Wikipedia figures were not all rechecked against official returns.</p></div>
   </div>
   <div class="keyrow" aria-label="Colors used on this page">
     <span><span class="sw" style="--c:var(--rep)"></span>Republican</span>
@@ -328,7 +326,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
       <span class="verdict">Pulled back hard</span>
       <div class="fromto"><span class="r">R +27.6</span><span class="arrow" aria-hidden="true">→</span><span class="r">R +0.4</span></div>
       <div class="fromlab"><span>2024 president</span><span>2026 U.S. Senate</span></div>
-      <p>The Republican carried the county by just 128 votes. <span class="badge b-warn">Recount and protest open</span></p>
+      <p>The Republican carried the county by 127 votes in the official count. <span class="badge b-ok">Official</span> <span class="badge b-warn">One commission seat open</span></p>
     </article>
     <article class="gcard" style="--c:var(--cam);--cs:var(--cam-soft)">
       <h3>Cambria County, Pa.</h3>
@@ -353,7 +351,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
 
   <div class="fig">
     <h3><span class="num">1</span>Who carried each county, election by election</h3>
-    <p class="take"><b>Takeaway:</b> after 2016 the presidential columns are all red. Macomb keeps going back to a Democrat for governor in midterm years.</p>
+    <p class="take"><b>Takeaway:</b> from 2016 on, the presidential columns are all red. Macomb keeps going back to a Democrat for governor in midterm years.</p>
     <div class="scroll"><table class="grid" id="f1"></table></div>
     <p class="src">Midterm races used: Robeson 2018 U.S. House, 2022 and 2026 U.S. Senate; Cambria and Macomb governor. 2014 was not collected for Robeson and Macomb. Sources: <a href="https://en.wikipedia.org/wiki/Robeson_County,_North_Carolina">Wikipedia Robeson</a>, <a href="https://en.wikipedia.org/wiki/Cambria_County">Cambria</a> and <a href="https://en.wikipedia.org/wiki/Macomb_County,_Michigan">Macomb</a> presidential tables; N.C. State Board of Elections <a href="https://er.ncsbe.gov/enr/20181106/data/results_78.txt">2018</a>, <a href="https://er.ncsbe.gov/enr/20221108/data/results_78.txt">2022</a>, <a href="https://er.ncsbe.gov/enr/20261103/data/results_78.txt">2026</a>; Wikipedia Pennsylvania governor <a href="https://en.wikipedia.org/wiki/2014_Pennsylvania_gubernatorial_election">2014</a> and <a href="https://en.wikipedia.org/wiki/2018_Pennsylvania_gubernatorial_election">2018</a>; Cambria County <a href="https://results.enr.clarityelections.com/PA/Cambria/116141/web.307039/#/summary">2022</a> and <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">2026</a>; Macomb County Clerk <a href="https://macombgovdocs.org/clerk/electionresults/2018/November18/301.html">2018</a> and <a href="https://macombgovdocs.org/clerk/pdfs/elect-2026-11-03-official-summary-results.pdf">2026</a>; <a href="https://en.wikipedia.org/wiki/2022_Michigan_gubernatorial_election">Wikipedia Michigan governor 2022</a>.</p>
   </div>
@@ -362,7 +360,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
     <h3><span class="num">2</span>Presidential vote share, 2008 to 2024</h3>
     <p class="take"><b>Takeaway:</b> Trump's share rose in every election in Robeson and Cambria. In Macomb it held steady in 2020 and rose again in 2024.</p>
     <div class="multi" id="f2"></div>
-    <p class="src">Sources: county presidential tables on Wikipedia (<a href="https://en.wikipedia.org/wiki/Robeson_County,_North_Carolina">Robeson</a>, <a href="https://en.wikipedia.org/wiki/Cambria_County">Cambria</a>, <a href="https://en.wikipedia.org/wiki/Macomb_County,_Michigan">Macomb</a>), which cite the official county returns.</p>
+    <p class="src">Sources: county presidential tables on Wikipedia (<a href="https://en.wikipedia.org/wiki/Robeson_County,_North_Carolina">Robeson</a>, <a href="https://en.wikipedia.org/wiki/Cambria_County">Cambria</a>, <a href="https://en.wikipedia.org/wiki/Macomb_County,_Michigan">Macomb</a>). These are reference tables and were not all rechecked against official returns.</p>
   </div>
 
   <div class="fig">
@@ -375,7 +373,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
 
 <section id="change" aria-labelledby="change-h">
   <h2 id="change-h">What changed from the 2022 midterm</h2>
-  <p>Comparing 2026 with the 2024 presidential vote makes every county look like it swung hard. Cambria and Macomb always vote less Republican for governor than for president, so the fair comparison is 2022 to 2026.</p>
+  <p>Comparing 2026 with the 2024 presidential vote makes every county look like it swung hard. Since 2018, Cambria and Macomb have voted less Republican for governor than for president, so a fairer comparison is 2022 to 2026.</p>
 
   <div class="fig">
     <h3><span class="num">4</span>Only Robeson broke the pattern: 2022 midterm to 2026 midterm</h3>
@@ -392,7 +390,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
 
   <div class="fig">
     <h3><span class="num">5</span>Who showed up: change in votes for each party, 2022 to 2026</h3>
-    <p class="take"><b>Takeaway:</b> in Robeson, more Democrats voted and fewer Republicans did. In Cambria both parties lost votes, Republicans more. In Macomb both gained, Republicans more.</p>
+    <p class="take"><b>Takeaway:</b> in Robeson, Democratic votes rose and Republican votes fell. In Cambria both parties lost votes, Republicans more. In Macomb both gained, Republicans more.</p>
     <div class="chg" id="f5"></div>
     <p class="src">Votes in the top midterm race: U.S. Senate in Robeson, governor in Cambria and Macomb. Same sources as Figure 4.</p>
   </div>
@@ -401,7 +399,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
     <h3><span class="num">6</span>Turnout of registered voters, November 2026</h3>
     <p class="take"><b>Takeaway:</b> Robeson voted at a far lower rate than North Carolina as a whole. A small change in who turns out there can swing the result.</p>
     <div class="hbars" id="f6"></div>
-    <p class="src">Robeson 30,340 of 78,129 and North Carolina 4,242,644 of 7,885,046: <a href="https://er.ncsbe.gov/enr/20261103/data/county.txt">N.C. State Board of Elections turnout data</a>. Cambria 48,804 of 86,186 (65.7% in 2022): <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">Cambria County</a>. Macomb 422,612 of 734,542: <a href="https://macombgovdocs.org/clerk/pdfs/elect-2026-11-03-official-summary-results.pdf">Macomb County Clerk</a>.</p>
+    <p class="src">Robeson 30,339 of 78,129 and North Carolina 4,242,667 of 7,885,046: <a href="https://er.ncsbe.gov/enr/20261103/data/county.txt">N.C. State Board of Elections turnout data</a>. Cambria 48,804 of 86,186 (65.7% in 2022): <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">Cambria County</a>. Macomb 422,612 of 734,542: <a href="https://macombgovdocs.org/clerk/pdfs/elect-2026-11-03-official-summary-results.pdf">Macomb County Clerk</a>.</p>
   </div>
 
   <div class="fig">
@@ -413,10 +411,10 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
         <tr><th scope="row">Robeson, U.S. Senate</th><td>Whatley (R) 49.0%, Cooper (D) 48.6%</td><td>Cooper (D) 58.8%, Whatley (R) 39.1%</td><td><span class="tag r">about 20 points</span></td></tr>
         <tr><th scope="row">Cambria, governor</th><td>Garrity (R) 55.8%, Shapiro (D) 42.4%</td><td>Shapiro (D) 60.6%, Garrity (R) 38.1%</td><td><span class="tag r">about 36 points</span></td></tr>
         <tr><th scope="row">Macomb, governor</th><td>Benson (D) 51.0%, James (R) 47.4%</td><td>Benson (D) 54.6%, James (R) 43.7%</td><td><span class="tag r">about 7 points</span></td></tr>
-        <tr><th scope="row">Macomb, U.S. Senate</th><td>Rogers (R) 49.9%, El-Sayed (D) 48.2%</td><td>El-Sayed (D) 52.5%, Rogers (R) 45.5%</td><td><span class="tag r">about 9 points</span><small>statewide figure is a news tally</small></td></tr>
+        <tr><th scope="row">Macomb, U.S. Senate</th><td>Rogers (R) 49.9%, El-Sayed (D) 48.2%</td><td>El-Sayed (D) 52.6%, Rogers (R) 45.4%</td><td><span class="tag r">about 9 points</span></td></tr>
       </tbody>
     </table></div>
-    <p class="src">Statewide: <a href="https://er.ncsbe.gov/enr/20261103/data/results_0.txt">N.C. State Board of Elections</a>; <a href="https://en.wikipedia.org/wiki/2026_Pennsylvania_gubernatorial_election">Wikipedia, 2026 Pennsylvania governor</a>; <a href="https://en.wikipedia.org/wiki/2026_Michigan_gubernatorial_election">Wikipedia, 2026 Michigan governor</a>; <a href="https://www.fox2detroit.com/news/michigan-senate-results-abdul-el-sayed-vote-county">Fox 2 Detroit</a>. In 2022 Cambria ran about 32 points to the right of Pennsylvania for governor, so the gap grew.</p>
+    <p class="src">Statewide: <a href="https://er.ncsbe.gov/enr/20261103/data/results_0.txt">N.C. State Board of Elections</a>; <a href="https://en.wikipedia.org/wiki/2026_Pennsylvania_gubernatorial_election">Wikipedia, 2026 Pennsylvania governor</a>; <a href="https://en.wikipedia.org/wiki/2026_Michigan_gubernatorial_election">Wikipedia, 2026 Michigan governor</a>; <a href="https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan">Wikipedia, 2026 Michigan Senate</a>. In 2022 Cambria ran about 32 points to the right of Pennsylvania for governor (<a href="https://en.wikipedia.org/wiki/2022_Pennsylvania_gubernatorial_election">statewide 2022</a>), so the gap grew.</p>
   </div>
 </section>
 
@@ -450,42 +448,43 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
   <div class="chead">
     <p class="eyebrow">North Carolina</p>
     <h2 id="rob-h">Robeson County: the biggest swing</h2>
-    <p>Trump won Robeson by 27.6 points in 2024. In 2026 the Republican Senate candidate, Michael Whatley, won it by 128 votes, while Democrat Roy Cooper won the seat statewide with 58.8%. On the same ballot, voters re-elected the Democratic sheriff with 74.6%.</p>
+    <p>Trump won Robeson by 27.6 points in 2024. In 2026 the Republican Senate candidate, Michael Whatley, won it by 127 votes, while Democrat Roy Cooper won the seat statewide with 58.8%. On the same ballot, voters re-elected the Democratic sheriff with 74.6%.</p>
   </div>
   <div class="cbody">
     <details class="profile" open id="rob-profile"><summary><span>County profile</span> people, ages, education, income, voters and districts</summary><div class="pbody" data-county="rob"></div></details>
     <div class="fig">
       <h3><span class="num">10</span>Robeson's 2026 ballot, race by race</h3>
-      <p class="take"><b>Takeaway:</b> the same voters gave a Democrat a 50-point win for sheriff and a Republican a narrow win for Senate.</p>
+      <p class="take"><b>Takeaway:</b> on the same ballot, the county gave a Democrat a 50-point win for sheriff and a Republican a narrow win for Senate.</p>
       <div class="div" id="f10"></div>
-      <p class="src">County canvass of November 13. Source: <a href="https://er.ncsbe.gov/enr/20261103/data/results_78.txt">N.C. State Board of Elections, Robeson results data</a> (<a href="https://er.ncsbe.gov/?election_dt=11/03/2026&amp;county_id=78&amp;office=ALL&amp;contest=0">results page</a>).</p>
+      <p class="src">Official county results, read December 3 (posted November 23). Source: <a href="https://er.ncsbe.gov/enr/20261103/data/results_78.txt">N.C. State Board of Elections, Robeson results data</a> (<a href="https://er.ncsbe.gov/?election_dt=11/03/2026&amp;county_id=78&amp;office=ALL&amp;contest=0">results page</a>).</p>
     </div>
 
     <div class="tablebox" style="margin-top:18px"><table class="data">
       <caption>2026 results in Robeson County (votes)</caption>
       <thead><tr><th scope="col">Race</th><th scope="col" class="n">Democrat</th><th scope="col" class="n">Republican</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Sheriff</th><td class="n">Wilkins 21,993</td><td class="n">Dimery 7,314</td><td><span class="tag d">D by 14,679</span></td></tr>
-        <tr><th scope="row">U.S. Senate</th><td class="n">Cooper 14,488</td><td class="n">Whatley 14,616</td><td><span class="tag r">R by 128</span></td></tr>
-        <tr><th scope="row">N.C. Supreme Court</th><td class="n">Earls 14,734</td><td class="n">Stevens 14,632</td><td><span class="tag d">D by 102</span></td></tr>
+        <tr><th scope="row">Sheriff</th><td class="n">Wilkins 21,993</td><td class="n">Dimery 7,313</td><td><span class="tag d">D by 14,680</span></td></tr>
+        <tr><th scope="row">U.S. Senate</th><td class="n">Cooper 14,488</td><td class="n">Whatley 14,615</td><td><span class="tag r">R by 128</span></td></tr>
+        <tr><th scope="row">N.C. Supreme Court</th><td class="n">Earls 14,734</td><td class="n">Stevens 14,631</td><td><span class="tag d">D by 103</span></td></tr>
         <tr><th scope="row">U.S. House, District 8</th><td class="n">Watson 9,334</td><td class="n">Harris 9,969</td><td><span class="tag r">R by 635</span></td></tr>
-        <tr><th scope="row">U.S. House, District 7</th><td class="n">Hardy 4,052</td><td class="n">Rouzer 5,794</td><td><span class="tag r">R by 1,742</span><small>Hardy conceded.</small></td></tr>
-        <tr><th scope="row">State Senate, District 24</th><td class="n">Hamm 12,292</td><td class="n">Britt 17,431</td><td><span class="tag r">R by 5,139 in county</span><small>District-wide Britt leads by 225 (28,055 to 27,830). <span class="badge b-warn">Recount</span></small></td></tr>
+        <tr><th scope="row">U.S. House, District 7</th><td class="n">Hardy 4,052</td><td class="n">Rouzer 5,793</td><td><span class="tag r">R by 1,741</span><small>Hardy conceded.</small></td></tr>
+        <tr><th scope="row">State Senate, District 24</th><td class="n">Hamm 12,289</td><td class="n">Britt 17,430</td><td><span class="tag r">R by 5,141 in county</span><small>District-wide Britt leads by 225 (28,054 to 27,829). <span class="badge b-ok">Recount confirmed</span></small></td></tr>
         <tr><th scope="row">State House, District 47</th><td class="n">Hooper 9,640</td><td class="n">Lowery 11,284</td><td><span class="tag r">R by 1,644</span></td></tr>
-        <tr><th scope="row">State House, District 46</th><td class="n">Newton 3,614</td><td class="n">Jones 5,048</td><td><span class="tag r">R by 1,434</span></td></tr>
+        <tr><th scope="row">State House, District 46</th><td class="n">Newton 3,614</td><td class="n">Jones 5,047</td><td><span class="tag r">R by 1,433</span></td></tr>
         <tr><th scope="row">Commission, District 6</th><td class="n">Cox 2,417</td><td class="n">Edge 2,414</td><td><span class="tag d">D by 3</span><small><span class="badge b-warn">Under protest</span></small></td></tr>
         <tr><th scope="row">Commission, District 8</th><td class="n">Ferguson 2,337</td><td class="n">Herndon 1,808</td><td><span class="tag d">D by 529</span><small>Republican incumbent lost.</small></td></tr>
         <tr><th scope="row">Commission, District 4</th><td class="n">Warriax (unaffiliated) 1,701</td><td class="n">Locklear Dial 1,673</td><td><span class="tag n">Unaffiliated by 28</span><small>Republican incumbent lost.</small></td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="font-size:.86rem;color:var(--ink-2)">Recount and protest: <a href="https://borderbelt.org/candidates-request-recounts-in-border-belt-races/">Border Belt Independent</a>, <a href="https://www.robesonian.com/news/429722/hamm-requests-recount-in-nc-senate-race-against-britt">The Robesonian</a>.</p>
+    <p class="note" style="font-size:.86rem;color:var(--ink-2)">Recount: <a href="https://www.robesonian.com/news/429904/recount-confirms-britts-reelection-to-nc-senate">The Robesonian, November 20</a>. District 6 protests: <a href="https://borderbelt.org/robeson-county-sends-two-election-protests-to-the-state/">Border Belt Independent, November 24</a>.</p>
 
     <h3 class="sub">What stands out</h3>
     <ul class="facts">
       <li><b>7,505 more votes for the Democratic sheriff</b> than for the Democratic Senate candidate on the same ballots.</li>
-      <li><b>Democratic turnout grew.</b> Cooper got about 35% more votes than the 2022 Democrat (10,736 to 14,488). The Republican got about 7% fewer (15,732 to 14,616).</li>
-      <li><b>Two Republican commissioners lost.</b> Both had switched from Democrat to Republican in 2025. A third Republican seat is 3 votes behind and under protest. <a href="https://borderbelt.org/republicans-lose-seats-robeson-county-board-of-commissioners/">Border Belt Independent</a></li>
-      <li><b>Registered Democrats keep shrinking</b>, from 33,475 in November 2024 to 29,686 in November 2026, yet the Democratic Senate vote went up.</li>
+      <li><b>The Democratic vote grew.</b> Cooper got about 35% more votes than the 2022 Democrat (10,736 to 14,488). The Republican got about 7% fewer (15,732 to 14,615).</li>
+      <li><b>Two Republican commissioners lost.</b> Both had switched from Democrat to Republican in 2025. In a third Republican-held seat, Edge trails Cox by 3 votes. Both candidates filed protests, and on November 23 the county board voted 4–1 to send them to the state board without a ruling. <a href="https://borderbelt.org/robeson-county-sends-two-election-protests-to-the-state/">Protest report</a>; <a href="https://borderbelt.org/republicans-lose-seats-robeson-county-board-of-commissioners/">Border Belt Independent</a></li>
+      <li><b>Registered Democrats keep shrinking</b>, from 33,475 in November 2024 to 29,686 in November 2026, yet the Democratic Senate vote was higher than in 2022.</li>
+      <li><b>Explanations offered in local reporting.</b> Edge blamed anger over water contamination. A Democratic Party officer said controversy around Edge motivated Democrats. Many Lumbees credit Trump for federal recognition. The vote totals do not test these claims. <a href="https://borderbelt.org/robeson-county-nc-election-results-2026/">Border Belt Independent</a></li>
     </ul>
 
     <h3 class="sub">What local papers reported</h3>
@@ -513,14 +512,14 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
       <h3><span class="num">11</span>Cambria's 2026 ballot, race by race</h3>
       <p class="take"><b>Takeaway:</b> Burns won his district by 17.5 points. Every other contested race went Republican.</p>
       <div class="div" id="f11"></div>
-      <p class="src">Unofficial results, last updated November 9. The 72nd District covers Johnstown and nearby towns, not the whole county. Two other state House Republicans (Districts 71 and 73) had no opponent. Source: <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">Cambria County election results</a>.</p>
+      <p class="src">Unofficial results, last updated November 9 when read on November 19; certified totals were not confirmed. The 72nd District covers Johnstown and nearby towns, not the whole county. Two other state House Republicans (Districts 71 and 73) had no opponent. Source: <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">Cambria County election results</a>.</p>
     </div>
 
     <div class="fig">
-      <h3><span class="num">12</span>Frank Burns against the top of his party's ticket</h3>
-      <p class="take"><b>Takeaway:</b> Burns runs 10 to 20 points ahead of his party's leading candidate in the county. Trump won Burns's district by 31 points in 2024.</p>
+      <h3><span class="num">12</span>Frank Burns against the top of the Democratic ticket</h3>
+      <p class="take"><b>Takeaway:</b> Burns's district share ran 9 to 22 points ahead of the top Democrat's countywide share. The areas differ, so the comparison is not exact. PoliticsPA puts Trump's 2024 margin in the district at 31 points.</p>
       <div id="f12"></div>
-      <p class="src">Burns's share in the 72nd District: <a href="https://en.wikipedia.org/wiki/Frank_Burns_(Pennsylvania_politician)">Wikipedia</a> (2018, 2024), <a href="https://results.enr.clarityelections.com/PA/Cambria/116141/web.307039/#/summary">Cambria County 2022</a> and <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">2026</a>. Top Democrat countywide: Wolf 2018 (<a href="https://en.wikipedia.org/wiki/2018_Pennsylvania_gubernatorial_election">Wikipedia</a>), Shapiro 2022 and 2026 (Cambria County), Harris 2024 (<a href="https://en.wikipedia.org/wiki/Cambria_County">Wikipedia</a>). District margin: <a href="https://politicspa.com/2026-election-preview-72nd-legislative-district/153955/">PoliticsPA</a>.</p>
+      <p class="src">Burns's share in the 72nd District: <a href="https://en.wikipedia.org/wiki/Frank_Burns_(Pennsylvania_politician)">Wikipedia</a> (2018, 2020, 2024), <a href="https://results.enr.clarityelections.com/PA/Cambria/116141/web.307039/#/summary">Cambria County 2022</a> and <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">2026</a>. Top Democrat countywide: Wolf 2018 (<a href="https://en.wikipedia.org/wiki/2018_Pennsylvania_gubernatorial_election">Wikipedia</a>), Shapiro 2022 and 2026 (Cambria County), Biden 2020 and Harris 2024 (<a href="https://en.wikipedia.org/wiki/Cambria_County">Wikipedia</a>). District margin: <a href="https://politicspa.com/2026-election-preview-72nd-legislative-district/153955/">PoliticsPA</a>.</p>
     </div>
 
     <div class="fig">
@@ -546,7 +545,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
   <div class="chead">
     <p class="eyebrow">Michigan</p>
     <h2 id="mac-h">Macomb County: a split ticket, again</h2>
-    <p>Macomb picked Democrat Jocelyn Benson for governor and Republican Mike Rogers for U.S. Senate on the same ballot. Benson won statewide with 54.6%, and Democrat Abdul El-Sayed won the Senate seat statewide even though he lost Macomb. Macomb backed the Democrat for governor in 2018, 2022 and 2026, and Trump in 2016, 2020 and 2024.</p>
+    <p>Macomb picked Democrat Jocelyn Benson for governor and Republican Mike Rogers for U.S. Senate on the same ballot. Benson won statewide with 54.6%, and Democrat Abdul El-Sayed won the Senate seat statewide despite losing Macomb. Macomb backed the Democrat for governor in 2018, 2022 and 2026, and Trump in 2016, 2020 and 2024.</p>
   </div>
   <div class="cbody">
     <details class="profile" open id="mac-profile"><summary><span>County profile</span> people, ages, education, income, voters and districts</summary><div class="pbody" data-county="mac"></div></details>
@@ -575,7 +574,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
 
     <div class="fig">
       <h3><span class="num">15</span>Mark Hackel, Democratic county executive, by election</h3>
-      <p class="take"><b>Takeaway:</b> Hackel has won five times, always above 60%, and got about 38,000 more votes than Benson in 2026.</p>
+      <p class="take"><b>Takeaway:</b> Hackel has won five times, with 61.4% to 69.0%, and got about 38,000 more votes than Benson in 2026.</p>
       <div class="hbars" id="f15"></div>
       <p class="src">2010 to 2022: <a href="https://en.wikipedia.org/wiki/Mark_Hackel">Wikipedia, Mark Hackel electoral history</a>. 2026: <a href="https://macombgovdocs.org/clerk/pdfs/elect-2026-11-03-official-summary-results.pdf">Macomb County Clerk</a>.</p>
     </div>
@@ -597,17 +596,20 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
 </section>
 
 <section id="fixes" aria-labelledby="fixes-h">
-  <h2 id="fixes-h">Corrections to the earlier versions</h2>
+  <h2 id="fixes-h">Corrections and updates</h2>
   <p>This site combines the earlier “Three Flipper Counties Explorer” and the “Flipper Data” research brief. Checking them against the sources turned up these problems, which are fixed here:</p>
   <ul class="fixes">
     <li><b>Cambria 2008:</b> Obama won 49.2% to 48.5%, not 49.4% to 48.7%. The margin, D +0.7, was right.</li>
     <li><b>Pennsylvania governor statewide:</b> Shapiro got 60.6%, not 60.4%. Garrity got 38.1%, not 38.3%.</li>
-    <li><b>Robeson commissioners:</b> two Republicans lost. The third seat is 3 votes behind and under protest, so it is not decided yet.</li>
+    <li><b>Robeson commissioners:</b> two Republicans lost. The third contest, District 6, is 3 votes apart and before the state board.</li>
+    <li><b>Robeson official count (December 3 update):</b> the Senate margin is 127 votes, not 128, and several other totals changed by one to three votes.</li>
+    <li><b>Burns and Hackel:</b> earlier text gave the wrong range for Burns and said Hackel got about 61% five times. Hackel’s range is 61.4% to 69.0%.</li>
+    <li><b>Local explanations:</b> this site said no source supported the water contamination, commission chair and Lumbee recognition explanations. Border Belt reports all three; they are now included as reported claims.</li>
     <li><b>Macomb county executive:</b> the official count is Hackel 251,442 to Moore 157,992. The brief used the earlier unofficial count.</li>
     <li><b>Macomb U.S. House 9:</b> the Republican margin is 26.0 points once minor-party votes are counted, not 26.6.</li>
     <li><b>Cambria registration date:</b> PollCheck's 54.0% / 34.2% figures are dated November 16, 2026.</li>
     <li><b>Mentzer quote:</b> it now uses her actual words.</li>
-    <li><b>Left out because no source we could open confirmed them:</b> Cambria's 2016 and 2020 registration counts, Macomb's 2024 straight-party counts, several quotes, and the explanations about water contamination, the commission chair and Lumbee federal recognition.</li>
+    <li><b>Left out because they were not confirmed:</b> Cambria's 2016 and 2020 registration counts, Macomb's 2024 straight-party counts and several quotes.</li>
   </ul>
 </section>
 
@@ -618,13 +620,13 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
     <p class="short">All three counties pulled back from their 2024 Trump highs, but none fully reversed. Robeson moved a long way and nearly flipped. Cambria moved a little and stayed firmly Republican. Macomb split its ticket, as it usually does in midterms.</p>
     <ol>
       <li><b>1. The Trump trend through 2024 was real.</b>Trump's share rose each time in Robeson (50.8%, 58.9%, 63.4%) and Cambria (66.5%, 68.0%, 69.3%). Macomb held near 53.5% twice, then rose to 55.9%.</li>
-      <li><b>2. 2026 was a pullback, not a reversal.</b>Republicans still won the top race in Robeson (by 128 votes) and Cambria (by 6,500 votes). Only Macomb elected a Democrat at the top, and even there the Republican won the Senate race by 7,444 votes.</li>
-      <li><b>3. Only Robeson really moved since 2022.</b><span class="pill">Robeson 18.1 → D</span> <span class="pill">Cambria 3.6 → D</span> <span class="pill">Macomb 1.6 → R</span></li>
+      <li><b>2. 2026 was a pullback, not a reversal.</b>Republicans still won the top race in Robeson (by 127 votes) and Cambria (by 6,500 votes). Only Macomb elected a Democrat at the top, and even there the Republican won the Senate race by 7,444 votes.</li>
+      <li><b>3. Only Robeson moved sharply since 2022.</b><span class="pill">Robeson 18.1 → D</span> <span class="pill">Cambria 3.6 → D</span> <span class="pill">Macomb 1.6 → R</span></li>
       <li><b>4. Registration pointed the wrong way.</b>Robeson lost 3,789 registered Democrats from 2024 to 2026, yet its Democratic Senate vote rose by a third from 2022. Cambria's Republican registration lead grew while its Republican margin shrank.</li>
-      <li><b>5. Voters split tickets for local Democrats they know.</b>Robeson's sheriff got 74.6%. Macomb's Mark Hackel got about 61% for the fifth time. Cambria's Frank Burns won by 17.5 points in a district Trump carried by 31.</li>
-      <li><b>6. Who voted mattered as much as who switched.</b>In Robeson, Democratic votes rose 35% from 2022 while Republican votes fell 7%. Turnout there was only 38.8%.</li>
+      <li><b>5. Voters split tickets for local Democrats they know.</b>Robeson's sheriff got 74.6%. Macomb's Mark Hackel won a fifth time, with 61.4%. Cambria's Frank Burns won by 17.5 points in a district Trump carried by 31, according to PoliticsPA.</li>
+      <li><b>6. The number of votes cast for each party changed.</b>In Robeson, Democratic votes rose 35% from 2022 while Republican votes fell 7%. Turnout there was 38.8%. County totals cannot separate new voters from party switchers.</li>
     </ol>
-    <p style="margin-top:18px"><span class="badge b-warn">Still open</span> As of November 19, 2026: the State Senate District 24 recount (Republican leads by 225) and the Robeson commission District 6 protest (Democrat leads by 3) had no reported outcome. Cambria's results are still marked unofficial. Macomb's are official.</p>
+    <p style="margin-top:18px"><b>Status, December 3, 2026:</b> Robeson and Macomb are official. A <a href="https://www.robesonian.com/news/429904/recount-confirms-britts-reelection-to-nc-senate">recount confirmed</a> Britt’s 225-vote win in State Senate District 24. <span class="badge b-warn">Still open</span> Both protests in Robeson’s three-vote District 6 race <a href="https://borderbelt.org/robeson-county-sends-two-election-protests-to-the-state/">went to the state board</a> on November 23; no ruling was found. Cambria’s certified totals were not confirmed.</p>
   </div>
 </section>
 
@@ -651,6 +653,9 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
     <li><a href="https://borderbelt.org/candidates-request-recounts-in-border-belt-races/">Border Belt Independent: Candidates request recounts</a></li>
     <li><a href="https://www.robesonian.com/news/429290/election-roundup-britt-wilkins-lowery-jones-win-reelection">The Robesonian: Election roundup</a></li>
     <li><a href="https://www.robesonian.com/news/429722/hamm-requests-recount-in-nc-senate-race-against-britt">The Robesonian: Edge files protest; Hamm requests recount</a></li>
+    <li><a href="https://www.robesonian.com/news/429904/recount-confirms-britts-reelection-to-nc-senate">The Robesonian: Recount confirms Britt</a></li>
+    <li><a href="https://www.spokesman.com/stories/2026/nov/21/gop-will-keep-control-of-nc-senate-after-recount-f/">News &amp; Observer via Spokesman-Review: Recount and concession</a></li>
+    <li><a href="https://borderbelt.org/robeson-county-sends-two-election-protests-to-the-state/">Border Belt Independent: Protests go to the state</a></li>
     <li><a href="https://www.robesonian.com/news/336756/unaffiliated-voters-surpass-democrats-for-most-registrations-in-robeson">The Robesonian: Unaffiliated voters surpass Democrats</a></li>
     <li><a href="https://www.tribdem.com/news/local_news/election-2026-area-remains-politically-unchanged-amid-national-statewide-blue-wave/article_e3bb7972-f37b-4dcc-8392-4de72a121a07.html">The Tribune-Democrat: Area remains politically unchanged</a></li>
     <li><a href="https://www.tribdem.com/news/local_news/election-2026-burns-wins-10th-term-in-state-house-defeating-gop-challenger-rice/article_5a24e16d-9fb8-4caa-b3ed-37aeba58be91.html">The Tribune-Democrat: Burns wins 10th term</a></li>
@@ -668,6 +673,8 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
     <li><a href="https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_North_Carolina">Wikipedia: 2026 U.S. Senate election in North Carolina</a></li>
     <li><a href="https://en.wikipedia.org/wiki/2026_Pennsylvania_gubernatorial_election">Wikipedia: 2026 Pennsylvania governor election</a></li>
     <li><a href="https://en.wikipedia.org/wiki/2026_Michigan_gubernatorial_election">Wikipedia: 2026 Michigan governor election</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan">Wikipedia: 2026 Michigan Senate election</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/2022_Pennsylvania_gubernatorial_election">Wikipedia: 2022 Pennsylvania governor election</a></li>
     <li><a href="https://en.wikipedia.org/wiki/2022_Michigan_gubernatorial_election">Wikipedia: 2022 Michigan governor election</a></li>
     <li><a href="https://en.wikipedia.org/wiki/2018_Pennsylvania_gubernatorial_election">Wikipedia: 2018 Pennsylvania governor election</a></li>
     <li><a href="https://en.wikipedia.org/wiki/2014_Pennsylvania_gubernatorial_election">Wikipedia: 2014 Pennsylvania governor election</a></li>
@@ -677,7 +684,7 @@ footer{margin-top:48px;font-size:.88rem;color:var(--ink-2);border-top:1px solid 
 </section>
 
 <footer>
-  <p>Data as of November 19, 2026. Percentages are rounded to one decimal place. Margins are the Republican share minus the Democratic share. Built from the <a href="https://claude.ai/artifact/JgjY6CRJ3GLFH7MdoyKAdE">Three Flipper Counties Explorer</a> and the Flipper Data research brief.</p>
+  <p>Updated December 3, 2026. Registration is as of the dates shown. Percentages are rounded to one decimal place. Margins are the Republican share minus the Democratic share. Built from the <a href="https://claude.ai/artifact/JgjY6CRJ3GLFH7MdoyKAdE">Three Flipper Counties Explorer</a> and the Flipper Data research brief.</p>
 </footer>
 </main>
 
@@ -764,7 +771,7 @@ var NOTE=[
  "Trump wins all three again. Robeson is 14.3 points more Republican than in 2016.",
  "Macomb picks a Democrat for governor again. Robeson stays about as Republican as in 2020.",
  "The Republican high point in all three counties.",
- "Robeson falls to a 128-vote Republican edge. Cambria stays Republican by 13.4. Macomb elects a Democratic governor but backs the Republican for Senate."
+ "Robeson falls to a 127-vote Republican edge. Cambria stays Republican by 13.4. Macomb elects a Democratic governor but backs the Republican for Senate."
 ];
 function raceName(k,i){if(YRS[i][1]==="Pres.")return "President";if(k==="rob")return i===4?"U.S. House":"U.S. Senate";return "Governor";}
 
@@ -849,11 +856,11 @@ function diverge(host,rowsData,max,valFmt){
   var out=[];
   rowsData.forEach(function(rw){
     var row=h("div","drow"),lab=h("div","lab",rw[0]);if(rw[2])lab.appendChild(h("small",null,rw[2]));row.appendChild(lab);
-    var tr=h("div","dtrack"),v=rw[1],w=Math.max(0.8,Math.min(50,Math.abs(v)/max*50));
+    var tr=h("div","dtrack"),v=rw[1],w=rw[3]===true?0:Math.max(0.8,Math.min(50,Math.abs(v)/max*50));
     var bar=h("div","dbar "+(v>=0?"R":"D"));bar.style.width=w+"%";tr.appendChild(bar);
     var lbl=h("span","dval "+cls(v),valFmt?valFmt(rw):fmt(v));
-    if(v>=0){lbl.style.left=(50+w)+"%";if(w>34){lbl.style.left="auto";lbl.style.right=(50-w)+"%";lbl.style.color="#fff";}}
-    else{lbl.style.right=(50+w)+"%";if(w>34){lbl.style.right="auto";lbl.style.left=(50-w)+"%";lbl.style.color="#fff";}}
+    if(v>=0){lbl.style.left=(50+w)+"%";if(w>34){lbl.style.left="auto";lbl.style.right=(50-w)+"%";lbl.style.color="var(--on)";}}
+    else{lbl.style.right=(50+w)+"%";if(w>34){lbl.style.right="auto";lbl.style.left=(50-w)+"%";lbl.style.color="var(--on)";}}
     tr.appendChild(lbl);row.appendChild(tr);host.appendChild(row);out.push(row);
   });
   return out;
@@ -955,7 +962,7 @@ function diverge(host,rowsData,max,valFmt){
 /* ---------- Figure 5: votes 2022 -> 2026 (continuous drag) ---------- */
 (function(){
   var CH=[
-   {k:"rob",n:"Robeson (U.S. Senate)",d:[10736,14488],r:[15732,14616]},
+   {k:"rob",n:"Robeson (U.S. Senate)",d:[10736,14488],r:[15732,14615]},
    {k:"cam",n:"Cambria (governor)",d:[22795,20582],r:[32347,27082]},
    {k:"mac",n:"Macomb (governor)",d:[199277,213325],r:[179258,198261]}
   ];
@@ -977,7 +984,7 @@ function diverge(host,rowsData,max,valFmt){
   scrubber(holder,{n:2,labels:["2022","2026"],value:1,cont:true,unit:"election",aria:"Move between 2022 and 2026",drag:{el:f5,map:propMap(2)},onChange:function(t){
     parts.forEach(function(p){["d","r"].forEach(function(q){var a=p.c[q],v=a[0]+(a[1]-a[0])*t;p.bs[q].style.width=(v/p.max*100)+"%";p.bs[q].textContent=nf(Math.round(v));});});
     ro.innerHTML=t<0.5?"<b>2022 midterm.</b> Robeson: Democrat 10,736, Republican 15,732. Cambria: Democrat 22,795, Republican 32,347. Macomb: Democrat 199,277, Republican 179,258."
-      :"<b>2026 midterm.</b> In Robeson more Democrats voted (+3,752) and fewer Republicans did (−1,116). In Cambria both parties lost votes, Republicans more. In Macomb both gained, Republicans more.";
+      :"<b>2026 midterm.</b> In Robeson Democratic votes rose by 3,752 and Republican votes fell by 1,117. These totals cannot show who switched and who was new. In Cambria both parties lost votes, Republicans more. In Macomb both gained, Republicans more.";
   }});
   holder.appendChild(ro);
 })();
@@ -1001,14 +1008,14 @@ function explore(host,rows,texts,init,hintText){
 (function(){
   var f6=document.getElementById("f6");
   var rows=hbars(f6,[
-   {n:"Robeson County",sub:"30,340 of 78,129",v:38.8,label:"38.8%",c:"var(--rob)"},
-   {n:"North Carolina",sub:"4,242,644 of 7,885,046",v:53.8,label:"53.8%",c:"var(--other)"},
+   {n:"Robeson County",sub:"30,339 of 78,129",v:38.8,label:"38.8%",c:"var(--rob)"},
+   {n:"North Carolina",sub:"4,242,667 of 7,885,046",v:53.8,label:"53.8%",c:"var(--other)"},
    {n:"Cambria County",sub:"48,804 of 86,186",v:56.6,label:"56.6%",c:"var(--cam)"},
    {n:"Macomb County",sub:"422,612 of 734,542",v:57.5,label:"57.5%",c:"var(--mac)"}
   ],100);
   explore(f6,rows,[
-   "<b>Robeson: 38.8%.</b> 30,340 of 78,129 registered voters cast a ballot, 15 points below North Carolina as a whole. About 6 in 10 registered voters stayed home.",
-   "<b>North Carolina: 53.8%.</b> 4,242,644 of 7,885,046 registered voters statewide.",
+   "<b>Robeson: 38.8%.</b> 30,339 of 78,129 registered voters cast a ballot, 15 points below North Carolina as a whole. About 6 in 10 registered voters did not cast a ballot.",
+   "<b>North Carolina: 53.8%.</b> 4,242,667 of 7,885,046 registered voters statewide.",
    "<b>Cambria: 56.6%.</b> 48,804 of 86,186 registered voters, down from 65.7% in the 2022 midterm.",
    "<b>Macomb: 57.5%.</b> 422,612 of 734,542 registered voters."
   ],0);
@@ -1078,7 +1085,7 @@ function stacked(host,rows){
    "<b>Cambria, 2026 governor:</b> Shapiro (D) got 42.4%, 8.2 points more than the Democratic share of registration.",
    "<b>Macomb, 2026:</b> Michigan has no party registration. 32.0% of ballots were straight Democratic, 29.2% straight Republican, and 38.8% neither.",
    "<b>Macomb, 2026 governor:</b> Benson (D) won the county 51.0% to 47.4%.",
-   "<b>Macomb, 2026 U.S. Senate:</b> Rogers (R) won the county 49.9% to 48.2%. The same voters split between governor and Senate."
+   "<b>Macomb, 2026 U.S. Senate:</b> Rogers (R) won the county 49.9% to 48.2%. The county split between governor and Senate."
   ],1);
 })();
 
@@ -1089,14 +1096,14 @@ function raceFig(id,data,init,valFmt){
   explore(host,rows,data.map(function(d){return "<b>"+d[0]+":</b> "+d[3];}),init,"Point at or tap a race to see the candidates and vote counts.");
 }
 raceFig("f10",[
- ["Sheriff",-49.8,"Wilkins (D) vs Dimery (R)","Wilkins (D) 21,993 (74.6%) · Dimery (R) 7,314 (24.8%). Wilkins won by 14,679 votes."],
+ ["Sheriff",-49.8,"Wilkins (D) vs Dimery (R)","Wilkins (D) 21,993 (74.6%) · Dimery (R) 7,313 (24.8%). Wilkins won by 14,680 votes."],
  ["Commission, District 8",-12.8,"Ferguson (D) vs Herndon (R)","Ferguson (D) 2,337 · Herndon (R) 1,808. The Republican incumbent, who had switched parties in 2025, lost by 529 votes."],
- ["N.C. Supreme Court",-0.3,"Earls (D) vs Stevens (R)","Earls (D) 14,734 · Stevens (R) 14,632. Earls carried the county by 102 votes."],
- ["Commission, District 6",-0.06,"Cox (D) vs Edge (R), under protest","Cox (D) 2,417 · Edge (R) 2,414. Three votes apart. Edge filed a protest claiming four votes came from outside the district."],
- ["U.S. Senate",0.4,"Whatley (R) vs Cooper (D)","Whatley (R) 14,616 (49.0%) · Cooper (D) 14,488 (48.6%). Whatley won the county by 128 votes; Cooper won statewide with 58.8%."],
+ ["N.C. Supreme Court",-0.3,"Earls (D) vs Stevens (R)","Earls (D) 14,734 · Stevens (R) 14,631. Earls carried the county by 103 votes."],
+ ["Commission, District 6",-0.06,"Cox (D) vs Edge (R), under protest","Cox (D) 2,417 · Edge (R) 2,414. Three votes apart. Both candidates filed protests, now before the state board. No ruling found as of December 3."],
+ ["U.S. Senate",0.4,"Whatley (R) vs Cooper (D)","Whatley (R) 14,615 (49.0%) · Cooper (D) 14,488 (48.6%). Whatley won the county by 127 votes; Cooper won statewide with 58.8%."],
  ["State House 47",7.9,"Lowery (R) vs Hooper (D)","Lowery (R) 11,284 · Hooper (D) 9,640. Lowery won by 1,644 votes."],
- ["State House 46",16.6,"Jones (R) vs Newton (D)","Jones (R) 5,048 · Newton (D) 3,614. Jones won by 1,434 votes."],
- ["State Senate 24",17.3,"Britt (R) vs Hamm (D), county part","Britt (R) 17,431 · Hamm (D) 12,292 in Robeson. District-wide Britt leads by 225 votes, and Hamm requested a recount."]
+ ["State House 46",16.6,"Jones (R) vs Newton (D)","Jones (R) 5,047 · Newton (D) 3,614. Jones won by 1,433 votes."],
+ ["State Senate 24",17.3,"Britt (R) vs Hamm (D), county part","Britt (R) 17,430 · Hamm (D) 12,289 in Robeson. A recount confirmed a 225-vote district-wide win, and Hamm’s campaign conceded."]
 ],4,function(rw){return rw[1]===-0.06?"D by 3 votes":fmt(rw[1]);});
 raceFig("f11",[
  ["State House 72",-17.5,"Burns (D) vs Rice (R)","Burns (D) 13,346 (58.4%) · Rice (R) 9,348 (40.9%). Burns won a 10th term by 3,998 votes in a district Trump won by 31 points in 2024."],
@@ -1105,7 +1112,7 @@ raceFig("f11",[
 ],0);
 raceFig("f14",[
  ["County executive",-22.8,"Hackel (D) vs Moore (R)","Hackel (D) 251,442 · Moore (R) 157,992. Hackel's fifth win, by 93,450 votes."],
- ["U.S. House 10, Macomb part",-7.5,"Hines (D) vs Bouchard (R)","Hines (D) 163,881 · Bouchard (R) 140,474 in the Macomb part of the district."],
+ ["U.S. House 10, Macomb part",-7.5,"Hines (D) vs Bouchard (R)","Hines (D) 163,881 · Bouchard (R) 140,474 in the Macomb part. Hines won the seat, previously held by Republican John James (Wikipedia)."],
  ["State House 58",-5.3,"Manetta (D) vs Robinson (R)","Manetta (D) 21,070 · Robinson (R) 18,952. Manetta won by 2,118 votes."],
  ["Governor",-3.6,"Benson (D) vs James (R)","Benson (D) 213,325 (51.0%) · James (R) 198,261 (47.4%). Benson won statewide with 54.6%."],
  ["Secretary of state",-0.24,"Gilchrist (D) vs Forlini (R)","Gilchrist (D) 202,784 · Forlini (R) 201,781. A 1,003-vote margin."],
@@ -1117,9 +1124,9 @@ raceFig("f14",[
 /* ---------- Figure 12: Burns vs top Democrat (drag) ---------- */
 (function(){
   var host=document.getElementById("f12");host.classList.add("chart12");
-  var W=640,H=260,l=46,r=150,t=16,b=30,geo={W:W,l:l,r:r,n:4};
-  var yrs=["2018","2022","2024","2026"],B=[52.4,54.2,51.2,58.4],T=[43.4,40.6,29.7,42.4],TN=["Wolf","Shapiro","Harris","Shapiro"];
-  function x(i){return l+i*(W-l-r)/3;} function y(v){return t+(65-v)/(65-25)*(H-t-b);}
+  var W=640,H=260,l=46,r=150,t=16,b=30,geo={W:W,l:l,r:r,n:5};
+  var yrs=["2018","2020","2022","2024","2026"],B=[52.4,52.7,54.2,51.2,58.4],T=[43.4,30.7,40.6,29.7,42.4],TN=["Wolf","Biden","Shapiro","Harris","Shapiro"];
+  function x(i){return l+i*(W-l-r)/4;} function y(v){return t+(65-v)/(65-25)*(H-t-b);}
   var cv=h("div");host.appendChild(cv);
   function draw(sel){
     cv.innerHTML="";
@@ -1132,14 +1139,14 @@ raceFig("f14",[
     [[B,"var(--dem)","Burns, 72nd District",3.5,""],[T,"var(--other)","Top Democrat, county",3,"6 5"]].forEach(function(L){
       s("path",{d:L[0].map(function(v,i){return(i?"L":"M")+x(i)+" "+y(v);}).join(""),fill:"none",stroke:L[1],"stroke-width":L[3],"stroke-dasharray":L[4]},svg);
       L[0].forEach(function(v,i){s("circle",{cx:x(i),cy:y(v),r:i===sel?7.5:5,fill:L[1],stroke:"var(--surface)","stroke-width":2},svg);s("text",{x:x(i),y:y(v)-12,"text-anchor":"middle","font-size":i===sel?14:12,"font-weight":800,fill:"var(--ink)",stroke:"var(--surface)","stroke-width":4,"paint-order":"stroke"},svg,v+"%");});
-      s("text",{x:x(3)+14,y:y(L[0][3])+4,"font-size":13,"font-weight":800,fill:L[1]},svg,L[2]);
+      s("text",{x:x(4)+14,y:y(L[0][4])+4,"font-size":13,"font-weight":800,fill:L[1]},svg,L[2]);
     });
   }
   var ro=readout();
   hint(host,"Drag across the chart or use the slider to compare Burns with the top Democrat each year.");
   var holder=h("div");host.appendChild(holder);
-  scrubber(holder,{n:4,labels:yrs,value:3,aria:"Choose an election year",drag:{el:cv,map:axisMap(geo)},onChange:function(i){
-    draw(i);ro.innerHTML="<b>"+yrs[i]+":</b> Burns got "+B[i]+"% in the 72nd District. "+TN[i]+", the top Democrat on the ballot, got "+T[i]+"% countywide. Burns ran "+(B[i]-T[i]).toFixed(1)+" points ahead."+(i===2?" Burns won by only 929 votes that year.":"");
+  scrubber(holder,{n:5,labels:yrs,value:4,aria:"Choose an election year",drag:{el:cv,map:axisMap(geo)},onChange:function(i){
+    draw(i);ro.innerHTML="<b>"+yrs[i]+":</b> Burns got "+B[i]+"% in the 72nd District. "+TN[i]+", the top Democrat on the ballot, got "+T[i]+"% countywide. Burns ran "+(B[i]-T[i]).toFixed(1)+" points ahead."+(i===3?" Burns won by only 929 votes that year.":"");
   }});
   holder.appendChild(ro);
 })();
@@ -1182,7 +1189,7 @@ raceFig("f14",[
     reg:{title:"Voter registration by party, Nov. 14, 2026",parts:[["Democratic",29686,"--dem"],["Unaffiliated",32043,"--una"],["Libertarian and Green",267,"--other"],["Republican",16444,"--rep"]],total:78440,
       extra:{title:"Registered voters by race, Nov. 14, 2026",parts:[["American Indian",25561,"--k1"],["Black",18398,"--k2"],["White",19914,"--k3"],["Other, multiracial, Asian or Pacific Islander",4578,"--k5"],["Not stated",9989,"--k6"]],total:78440,note:"3,036 registered voters identify as Hispanic (any race). 39,065 are women, 31,560 men and 7,815 did not state."}},
     facts:[["County seat","Lumberton"],["Land area","947.3 sq mi"],["People per sq mi","125.2"],["Households","44,345"],["Below poverty line","23.6%"],["Per capita income","$22,675"],["High school grad or higher","81.8%"],["Foreign-born","7.1%"],["Veterans","5,077"],["Homes owner-occupied","67%"],["Median home value","$104,000"],["Women","52%"]],
-    dist:[["U.S. House","7th and 8th districts","Both won by Republicans in 2026: Rouzer (7th), Harris (8th)"],["N.C. Senate","24th district","Britt (R) leads district-wide by 225 votes; recount requested"],["N.C. House","46th and 47th districts","Jones (R) and Lowery (R) re-elected"],["County commission","8 members, single-member districts","Two Republican incumbents lost in 2026; a third seat is under protest"]],
+    dist:[["U.S. House","7th and 8th districts","Both won by Republicans in 2026: Rouzer (7th), Harris (8th)"],["N.C. Senate","24th district","Britt (R) won by 225 votes; recount confirmed"],["N.C. House","46th and 47th districts","Jones (R) and Lowery (R) re-elected"],["County commission","8 members, single-member districts","Two Republican incumbents lost in 2026; a third seat is before the state board"]],
     vsrc:'<a href="https://vt.ncsbe.gov/RegStat/Results/?date=11/14/2026">N.C. State Board of Elections registration statistics</a>; turnout from <a href="https://er.ncsbe.gov/enr/20261103/data/county.txt">N.C. State Board of Elections</a>; districts from <a href="https://er.ncsbe.gov/enr/20261103/data/results_78.txt">2026 Robeson results</a> and <a href="https://en.wikipedia.org/wiki/Robeson_County,_North_Carolina">Wikipedia</a>'},
    cam:{name:"Cambria",cr:CR+"05000US42021-cambria-county-pa/",
     tiles:[["130,108","people (2024)"],["45.8","median age"],["$61,786","median household income"],["25.4%","adults with a bachelor's degree or more"],["86,151","registered voters"],["56.6%","voted in 2026"]],
@@ -1191,7 +1198,7 @@ raceFig("f14",[
     edu:[5,43,27,15,10],inc:[40,33,23,4],
     reg:{title:"Voter registration by party, Nov. 16, 2026",parts:[["Democratic",29441,"--dem"],["No affiliation",8029,"--una"],["Other parties",2134,"--other"],["Republican",46547,"--rep"]],total:86151},
     facts:[["County seat","Ebensburg"],["Largest city","Johnstown"],["Land area","688 sq mi"],["People per sq mi","189.1"],["Households","58,011"],["Below poverty line","14.7%"],["Per capita income","$34,126"],["High school grad or higher","95.5%"],["Foreign-born","0.9%"],["Veterans","8,868"],["Homes owner-occupied","77%"],["Median home value","$127,200"]],
-    dist:[["U.S. House","13th district (whole county)","Joyce (R) re-elected"],["Pa. Senate","35th district (whole county)","Wayne Langerholc (R); not on the 2026 ballot"],["Pa. House","71st, 72nd and 73rd districts","Rigby (R) and Kephart (R) unopposed; Burns (D) re-elected"],["County commissioners","3 members","Republican majority"]],
+    dist:[["U.S. House","13th district (whole county)","Joyce (R) re-elected"],["Pa. Senate","35th district (whole county)","Wayne Langerholc (R); no Cambria state Senate race on the 2026 county results"],["Pa. House","71st, 72nd and 73rd districts","Rigby (R) and Kephart (R) unopposed; Burns (D) re-elected"],["County commissioners","3 members","Republican majority"]],
     vsrc:'<a href="https://www.pollcheck.com/registration/pennsylvania/">PollCheck, from Pa. Department of State counts</a>; turnout from <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">Cambria County</a>; districts from <a href="https://en.wikipedia.org/wiki/Cambria_County,_Pennsylvania">Wikipedia</a> and <a href="https://en.wikipedia.org/wiki/Pennsylvania%27s_13th_congressional_district">Pa. 13th district</a>'},
    mac:{name:"Macomb",cr:CR+"05000US26099-macomb-county-mi/",
     tiles:[["886,175","people (2024)"],["41.4","median age"],["$77,702","median household income"],["28.3%","adults with a bachelor's degree or more"],["734,542","registered voters"],["57.5%","voted in 2026"]],
@@ -1200,7 +1207,7 @@ raceFig("f14",[
     edu:[9,28,34,18,10],inc:[31,30,30,8],
     reg:{title:"Straight-party ballots, 2026 (Michigan has no party registration)",parts:[["Straight Democratic",135404,"--dem"],["No straight major-party ballot",163880,"--other"],["Straight Republican",123328,"--rep"]],total:422612},
     facts:[["County seat","Mount Clemens"],["Largest city","Warren"],["Land area","479.4 sq mi"],["People per sq mi","1,848.7"],["Households","362,586"],["Below poverty line","11%"],["Per capita income","$40,772"],["High school grad or higher","90.6%"],["Foreign-born","12.5%"],["Veterans","35,742"],["Homes owner-occupied","74%"],["Median home value","$266,500"]],
-    dist:[["U.S. House","9th and 10th districts","McClain (R) carried the 9th; Hines (D) carried Macomb's part of the 10th"],["Mich. Senate","Parts of districts 9, 10, 11, 12, 24 and 25",""],["Mich. House","Parts of districts 11–14, 57–63, 65 and 66","Manetta (D) won the 58th"],["County government","County executive and 13-member board","Executive Mark Hackel (D); board 8 Republicans, 5 Democrats"]],
+    dist:[["U.S. House","9th and 10th districts","McClain (R) carried the 9th; Hines (D) won the 10th, previously Republican-held"],["Mich. Senate","Parts of districts 9, 10, 11, 12, 24 and 25",""],["Mich. House","Parts of districts 11–14, 57–63, 65 and 66","Manetta (D) won the 58th"],["County government","County executive and 13-member board","Executive Mark Hackel (D); board 8 Republicans, 5 Democrats"]],
     vsrc:'<a href="https://macombgovdocs.org/clerk/pdfs/elect-2026-11-03-official-summary-results.pdf">Macomb County Clerk official 2026 results</a> (registered voters, straight-party ballots, legislative districts); <a href="https://en.wikipedia.org/wiki/Michigan%27s_10th_congressional_district">Mich. 10th</a> and <a href="https://en.wikipedia.org/wiki/Michigan%27s_9th_congressional_district">9th district</a> pages; <a href="https://en.wikipedia.org/wiki/Macomb_County,_Michigan">Wikipedia, Macomb County</a>'}
   };
   var AGE=["0–9","10–19","20–29","30–39","40–49","50–59","60–69","70–79","80+"];
