@@ -303,3 +303,14 @@ footer{margin:0;background:var(--sand);border-top:4px solid var(--cardinal);padd
 footer p{max-width:none}
 .mast :focus-visible{outline-color:var(--cardinal)}
 @media print{.topbar,.mast,.pn{display:none}}
+details.calc{margin:10px 0 0;font-size:.92rem;max-width:72ch}
+details.calc>summary{cursor:pointer;color:var(--cardinal);font-weight:700;padding:3px 0}
+details.calc p{margin:.3em 0 0;padding:8px 12px;background:var(--sand);border-left:3px solid var(--cardinal)}
+.takes li{max-width:78ch}.takes i{display:block;margin-top:.4em;color:var(--ink-2)}
+.takes .more{display:inline-block;font-size:.92rem;margin-top:4px}
+.dl{font-weight:700;margin-top:18px}
+dl.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0}
+dl.rules div{border-top:3px solid var(--cardinal);padding-top:8px}dl.rules dt{font-weight:700}dl.rules dd{margin:.2em 0 0}
+table.calc th[scope=row]{width:27%}table.calc td:last-child{width:22%;font-size:.86rem}
+:target{background:#fbf3e4}.pagesum li{margin:.35em 0}
+.lvl{white-space:nowrap}

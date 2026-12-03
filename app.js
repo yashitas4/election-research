@@ -66,21 +66,21 @@ function pickRows(container,rows,onPick,init){
 /* ---------- data ---------- */
 var YRS=[["2008","Pres."],["2012","Pres."],["2014","Midterm"],["2016","Pres."],["2018","Midterm"],["2020","Pres."],["2022","Midterm"],["2024","Pres."],["2026","Midterm"]];
 var M={
- rob:{n:"Robeson",m:[-13.8,-17.4,null,4.3,-15.3,18.6,18.5,27.6,0.4]},
- cam:{n:"Cambria",m:[-0.7,18.0,-9.2,36.8,11.8,37.3,17.0,39.6,13.4]},
- mac:{n:"Macomb",m:[-8.6,-4.0,null,11.5,-3.5,8.1,-5.2,13.7,-3.6]}
+ rob:{n:"Robeson County",m:[-13.8,-17.4,null,4.3,-15.3,18.6,18.5,27.6,0.4]},
+ cam:{n:"Cambria County",m:[-0.7,18.0,-9.2,36.8,11.8,37.3,17.0,39.6,13.4]},
+ mac:{n:"Macomb County",m:[-8.6,-4.0,null,11.5,-3.5,8.1,-5.2,13.7,-3.6]}
 };
 var KEYS=["rob","cam","mac"];
 var NOTE=[
- "Obama carries all three counties. Cambria is the closest, by less than a point.",
- "Robeson and Macomb vote for Obama again. Cambria switches first, backing Romney by 18 points.",
- "Cambria picks Democrat Tom Wolf for governor. This midterm was not collected for Robeson and Macomb.",
+ "Obama carries all three counties. Cambria County is the closest, by less than a point.",
+ "Robeson County and Macomb County vote for Obama again. Cambria County switches first, backing Romney by 18 points.",
+ "Cambria County picks Democrat Tom Wolf for governor. This midterm was not collected for Robeson County and Macomb County.",
  "The flip. All three counties vote for Trump.",
- "A midterm swing back. Robeson and Macomb vote Democratic in the top race. Cambria stays Republican by a smaller margin.",
- "Trump wins all three again. Robeson is 14.3 points more Republican than in 2016.",
- "Macomb picks a Democrat for governor again. Robeson stays about as Republican as in 2020.",
- "The Republican high point in all three counties.",
- "Robeson falls to a 127-vote Republican edge. Cambria stays Republican by 13.4. Macomb elects a Democratic governor but backs the Republican for Senate."
+ "A midterm swing back. Robeson County and Macomb County vote Democratic in the top race. Cambria County stays Republican by a smaller margin.",
+ "Trump wins all three again. Robeson County is 14.3 points more Republican than in 2016.",
+ "Macomb County picks a Democrat for governor again. Robeson County stays about as Republican as in 2020.",
+ "The Republican high point in all three counties. It was not sustained in 2026.",
+ "Robeson County falls to a 127-vote Republican edge. Cambria County stays Republican by 13.4. Macomb County elects a Democratic governor but backs the Republican for Senate."
 ];
 function raceName(k,i){if(YRS[i][1]==="Pres.")return "President";if(k==="rob")return i===4?"U.S. House":"U.S. Senate";return "Governor";}
 
@@ -124,9 +124,9 @@ function raceName(k,i){if(YRS[i][1]==="Pres.")return "President";if(k==="rob")re
 (function(){
   if(!document.getElementById("f2"))return;
   var P={
-   rob:{n:"Robeson",R:[42.7,40.8,50.8,58.9,63.4],D:[56.5,58.2,46.5,40.3,35.8]},
-   cam:{n:"Cambria",R:[48.5,58.1,66.5,68.0,69.3],D:[49.2,40.1,29.7,30.7,29.7]},
-   mac:{n:"Macomb",R:[44.7,47.3,53.6,53.4,55.9],D:[53.3,51.3,42.1,45.3,42.2]}
+   rob:{n:"Robeson County",R:[42.7,40.8,50.8,58.9,63.4],D:[56.5,58.2,46.5,40.3,35.8]},
+   cam:{n:"Cambria County",R:[48.5,58.1,66.5,68.0,69.3],D:[49.2,40.1,29.7,30.7,29.7]},
+   mac:{n:"Macomb County",R:[44.7,47.3,53.6,53.4,55.9],D:[53.3,51.3,42.1,45.3,42.2]}
   };
   var PY=["2008","2012","2016","2020","2024"],CAND=[["McCain","Obama"],["Romney","Obama"],["Trump","Clinton"],["Trump","Biden"],["Trump","Harris"]];
   var f2=document.getElementById("f2"),W=300,H=210,l=34,r=14,t=22,b=26,geo={W:W,l:l,r:r,n:5},svgs={};
@@ -226,11 +226,11 @@ function diverge(host,rowsData,max,valFmt){
 (function(){
   if(!document.getElementById("f4"))return;
   var host=document.getElementById("f4");
-  var MID=["2018","2022","2026"],D4={rob:[-15.3,18.5,0.4],cam:[11.8,17.0,13.4],mac:[-3.5,-5.2,-3.6]},NM={rob:"Robeson",cam:"Cambria",mac:"Macomb"},tt=2;
+  var MID=["2018","2022","2026"],D4={rob:[-15.3,18.5,0.4],cam:[11.8,17.0,13.4],mac:[-3.5,-5.2,-3.6]},NM={rob:"Robeson County",cam:"Cambria County",mac:"Macomb County"},tt=2;
   function at(a,t){var k=Math.min(a.length-2,Math.floor(t)),f=t-k;return a[k]+(a[k+1]-a[k])*f;}
   function draw(){
     host.innerHTML="";
-    var W=Math.max(300,host.clientWidth||700),narrow=W<560,H=narrow?270:230,l=narrow?24:130,r=narrow?24:20,t=narrow?8:30,rowH=narrow?74:62;
+    var W=Math.max(300,host.clientWidth||700),narrow=W<560,H=narrow?270:230,l=narrow?24:155,r=narrow?24:20,t=narrow?8:30,rowH=narrow?74:62;
     var svg=s("svg",{viewBox:"0 0 "+W+" "+H,"aria-hidden":"true",focusable:"false"},host);svg.style.cssText="display:block;width:100%;height:auto";
     function x(v){return l+(v+20)/(25+20)*(W-l-r);}
     var axY=H-22;
@@ -261,9 +261,9 @@ function diverge(host,rowsData,max,valFmt){
     });
   }
   var ro=readout(),TXT=[
-    "<b>2018 midterm.</b> Robeson "+span(-15.3)+" (U.S. House), Cambria "+span(11.8)+" (governor), Macomb "+span(-3.5)+" (governor). Press ▶ to see what changed by 2022.",
-    "<b>2018 to 2022.</b> Robeson swung 33.8 points toward Republicans (note: 2018 is a House race, 2022 a Senate race). Cambria moved 5.2 toward Republicans. Macomb moved 1.7 toward Democrats.",
-    "<b>2022 to 2026.</b> Robeson moved 18.1 points toward Democrats. Cambria moved 3.6 toward Democrats and Macomb 1.6 toward Republicans, both close to where they were. Only Robeson broke the pattern."
+    "<b>2018 midterm.</b> Robeson County "+span(-15.3)+" (U.S. House), Cambria County "+span(11.8)+" (governor), Macomb County "+span(-3.5)+" (governor). Press ▶ to see what changed by 2022.",
+    "<b>2018 to 2022.</b> Robeson County swung 33.8 points toward Republicans (note: 2018 is a House race, 2022 a Senate race). Cambria County moved 5.2 toward Republicans. Macomb County moved 1.7 toward Democrats.",
+    "<b>2022 to 2026.</b> Robeson County moved 18.1 points toward Democrats. Cambria County moved 3.6 toward Democrats and Macomb County 1.6 toward Republicans, both close to where they were. Only Robeson County broke the pattern."
   ];
   hint(host,"Drag across the chart or use the slider to move between the 2018, 2022 and 2026 midterms and watch each county shift.");
   var holder=h("div"),kr=host.nextElementSibling||host;kr.parentNode.insertBefore(holder,kr.nextSibling);
@@ -276,9 +276,9 @@ function diverge(host,rowsData,max,valFmt){
 (function(){
   if(!document.getElementById("f5"))return;
   var CH=[
-   {k:"rob",n:"Robeson (U.S. Senate)",d:[10736,14488],r:[15732,14615]},
-   {k:"cam",n:"Cambria (governor)",d:[22795,20582],r:[32347,27082]},
-   {k:"mac",n:"Macomb (governor)",d:[199277,213325],r:[179258,198261]}
+   {k:"rob",n:"Robeson County (U.S. Senate)",d:[10736,14488],r:[15732,14615]},
+   {k:"cam",n:"Cambria County (governor)",d:[22795,20582],r:[32347,27082]},
+   {k:"mac",n:"Macomb County (governor)",d:[199277,213325],r:[179258,198261]}
   ];
   var f5=document.getElementById("f5");f5.innerHTML="";var parts=[];
   CH.forEach(function(c){
@@ -297,8 +297,8 @@ function diverge(host,rowsData,max,valFmt){
   var holder=h("div");f5.parentNode.insertBefore(holder,f5.nextSibling);
   scrubber(holder,{n:2,labels:["2022","2026"],value:1,cont:true,unit:"election",aria:"Move between 2022 and 2026",drag:{el:f5,map:propMap(2)},onChange:function(t){
     parts.forEach(function(p){["d","r"].forEach(function(q){var a=p.c[q],v=a[0]+(a[1]-a[0])*t;p.bs[q].style.width=(v/p.max*100)+"%";p.bs[q].textContent=nf(Math.round(v));});});
-    ro.innerHTML=t<0.5?"<b>2022 midterm.</b> Robeson: Democrat 10,736, Republican 15,732. Cambria: Democrat 22,795, Republican 32,347. Macomb: Democrat 199,277, Republican 179,258."
-      :"<b>2026 midterm.</b> In Robeson Democratic votes rose by 3,752 and Republican votes fell by 1,117. These totals cannot show who switched and who was new. In Cambria both parties lost votes, Republicans more. In Macomb both gained, Republicans more.";
+    ro.innerHTML=t<0.5?"<b>2022 midterm.</b> Robeson County: Democrat 10,736, Republican 15,732. Cambria County: Democrat 22,795, Republican 32,347. Macomb County: Democrat 199,277, Republican 179,258."
+      :"<b>2026 midterm.</b> In Robeson County Democratic votes rose by 3,752 and Republican votes fell by 1,117. These totals cannot show who switched and who was new. In Cambria County both parties lost votes, Republicans more. In Macomb County both gained, Republicans more.";
   }});
   holder.appendChild(ro);
 })();
@@ -329,10 +329,10 @@ function explore(host,rows,texts,init,hintText){
    {n:"Macomb County",sub:"422,612 of 734,542",v:57.5,label:"57.5%",c:"var(--mac)"}
   ],100);
   explore(f6,rows,[
-   "<b>Robeson: 38.8%.</b> 30,339 of 78,129 registered voters cast a ballot, 15 points below North Carolina as a whole. About 6 in 10 registered voters did not cast a ballot.",
+   "<b>Robeson County: 38.8%.</b> 30,339 of 78,129 registered voters cast a ballot, 15 points below North Carolina as a whole. About 6 in 10 registered voters did not cast a ballot.",
    "<b>North Carolina: 53.8%.</b> 4,242,667 of 7,885,046 registered voters statewide.",
-   "<b>Cambria: 56.6%.</b> 48,804 of 86,186 registered voters, down from 65.7% in the 2022 midterm.",
-   "<b>Macomb: 57.5%.</b> 422,612 of 734,542 registered voters."
+   "<b>Cambria County: 56.6%.</b> 48,804 of 86,186 registered voters, down from 65.7% in the 2022 midterm.",
+   "<b>Macomb County: 57.5%.</b> 422,612 of 734,542 registered voters."
   ],0);
 })();
 
@@ -354,7 +354,7 @@ function stacked(host,rows){
   return out;
 }
 
-/* ---------- Figure 8: Robeson registration (slider + rows) ---------- */
+/* ---------- Figure 8: Robeson County registration (slider + rows) ---------- */
 (function(){
   if(!document.getElementById("f8"))return;
   var REG=[["Nov. 3, 2012",54136,8586,12408,75240],["Nov. 5, 2016",50748,9559,15436,75920],["Oct. 31, 2020",42591,11805,21698,76408],["Nov. 5, 2022",36335,12903,22336,71792],["Nov. 2, 2024",33475,15597,29255,78951],["Nov. 14, 2026",29686,16444,32043,78440]];
@@ -368,7 +368,7 @@ function stacked(host,rows){
     if(i===5)t+=" Unaffiliated voters are now the largest group.";
     return t;});
   var sc,ro=readout();
-  hint(f8,"Drag the slider or tap a year to see how Robeson's voter rolls changed.");
+  hint(f8,"Drag the slider or tap a year to see how Robeson County's voter rolls changed.");
   var pickFn=pickRows(f8,rows,function(i,user){ro.innerHTML=texts[i];if(user&&sc)sc.set(i);},5);
   var holder=h("div");f8.parentNode.insertBefore(holder,f8.nextSibling);
   sc=scrubber(holder,{n:6,labels:REG.map(function(r){return r[0].slice(-4);}),value:5,aria:"Choose a registration year",onChange:function(i){pickFn(i);ro.innerHTML=texts[i];}});
@@ -381,32 +381,32 @@ function stacked(host,rows){
   function vote(d,r){return [["D",d,"D"],["O",Math.max(0,100-d-r),"Other"],["R",r,"R"]];}
   var f9=document.getElementById("f9");
   var rows=stacked(f9,[
-   {group:"Robeson, 2016",c:"rob"},
+   {group:"Robeson County, 2016",c:"rob"},
    {n:"Registered voters",parts:vote(66.8,12.6)},
    {n:"Vote for president",parts:vote(46.5,50.8)},
-   {group:"Robeson, 2026",c:"rob"},
+   {group:"Robeson County, 2026",c:"rob"},
    {n:"Registered voters",parts:vote(37.8,21.0)},
    {n:"Vote for U.S. Senate",parts:vote(48.6,49.0)},
    {n:"Vote for sheriff",parts:vote(74.6,24.8)},
-   {group:"Cambria, 2026",c:"cam"},
+   {group:"Cambria County, 2026",c:"cam"},
    {n:"Registered voters",parts:vote(34.2,54.0)},
    {n:"Vote for governor",parts:vote(42.4,55.8)},
-   {group:"Macomb, 2026",c:"mac"},
+   {group:"Macomb County, 2026",c:"mac"},
    {n:"Straight-party ballots",sub:"gray: no straight major-party ballot",parts:vote(32.0,29.2)},
    {n:"Vote for governor",parts:vote(51.0,47.4)},
    {n:"Vote for U.S. Senate",parts:vote(48.2,49.9)}
   ]);
   explore(f9,rows,[
-   "<b>Robeson, November 2016:</b> 66.8% of registered voters were Democrats and only 12.6% Republicans.",
-   "<b>Robeson, 2016 president:</b> Trump still won the county 50.8% to 46.5%. The Democratic share of the vote was 20.3 points below the Democratic share of registration.",
-   "<b>Robeson, November 2026:</b> 37.8% Democrats, 21.0% Republicans. Unaffiliated voters (40.9%, part of the gray) are now the largest group.",
-   "<b>Robeson, 2026 U.S. Senate:</b> an almost even split. Whatley (R) 49.0%, Cooper (D) 48.6%.",
-   "<b>Robeson, 2026 sheriff:</b> on the same ballots, the Democratic sheriff got 74.6%, about twice the Democratic share of registration.",
-   "<b>Cambria, November 2026:</b> 54.0% Republicans and 34.2% Democrats. Registration now matches how the county votes.",
-   "<b>Cambria, 2026 governor:</b> Shapiro (D) got 42.4%, 8.2 points more than the Democratic share of registration.",
-   "<b>Macomb, 2026:</b> Michigan has no party registration. 32.0% of ballots were straight Democratic, 29.2% straight Republican, and 38.8% neither.",
-   "<b>Macomb, 2026 governor:</b> Benson (D) won the county 51.0% to 47.4%.",
-   "<b>Macomb, 2026 U.S. Senate:</b> Rogers (R) won the county 49.9% to 48.2%. The county split between governor and Senate."
+   "<b>Robeson County, November 2016:</b> 66.8% of registered voters were Democrats and only 12.6% Republicans.",
+   "<b>Robeson County, 2016 president:</b> Trump still won the county 50.8% to 46.5%. The Democratic share of the vote was 20.3 points below the Democratic share of registration.",
+   "<b>Robeson County, November 2026:</b> 37.8% Democrats, 21.0% Republicans. Unaffiliated voters (40.9%, part of the gray) are now the largest group.",
+   "<b>Robeson County, 2026 U.S. Senate:</b> an almost even split. Whatley (R) 49.0%, Cooper (D) 48.6%.",
+   "<b>Robeson County, 2026 sheriff:</b> on the same ballots, the Democratic sheriff got 74.6%, about twice the Democratic share of registration.",
+   "<b>Cambria County, November 2026:</b> 54.0% Republicans and 34.2% Democrats. Registration now matches how the county votes.",
+   "<b>Cambria County, 2026 governor:</b> Shapiro (D) got 42.4%, 8.2 points more than the Democratic share of registration.",
+   "<b>Macomb County, 2026:</b> Michigan has no party registration. 32.0% of ballots were straight Democratic, 29.2% straight Republican, and 38.8% neither.",
+   "<b>Macomb County, 2026 governor:</b> Benson (D) won the county 51.0% to 47.4%.",
+   "<b>Macomb County, 2026 U.S. Senate:</b> Rogers (R) won the county 49.9% to 48.2%. The county split between governor and Senate."
   ],1);
 })();
 
@@ -424,22 +424,22 @@ raceFig("f10",[
  ["U.S. Senate",0.4,"Whatley (R) vs Cooper (D)","Whatley (R) 14,615 (49.0%) · Cooper (D) 14,488 (48.6%). Whatley won the county by 127 votes; Cooper won statewide with 58.8%."],
  ["State House 47",7.9,"Lowery (R) vs Hooper (D)","Lowery (R) 11,284 · Hooper (D) 9,640. Lowery won by 1,644 votes."],
  ["State House 46",16.6,"Jones (R) vs Newton (D)","Jones (R) 5,047 · Newton (D) 3,614. Jones won by 1,433 votes."],
- ["State Senate 24",17.3,"Britt (R) vs Hamm (D), county part","Britt (R) 17,430 · Hamm (D) 12,289 in Robeson. A recount confirmed a 225-vote district-wide win, and Hamm’s campaign conceded."]
+ ["State Senate 24",17.3,"Britt (R) vs Hamm (D), county part","Britt (R) 17,430 · Hamm (D) 12,289 in Robeson County. A recount confirmed a 225-vote district-wide win, and Hamm’s campaign conceded."]
 ],4,function(rw){return rw[1]===-0.06?"D by 3 votes":fmt(rw[1]);});
 raceFig("f11",[
  ["State House 72",-17.5,"Burns (D) vs Rice (R)","Burns (D) 13,346 (58.4%) · Rice (R) 9,348 (40.9%). Burns won a 10th term by 3,998 votes in a district Trump won by 31 points in 2024."],
  ["Governor",13.4,"Garrity (R) vs Shapiro (D)","Garrity (R) 27,082 (55.8%) · Shapiro (D) 20,582 (42.4%). Shapiro won statewide with 60.6%."],
- ["U.S. House 13",26.9,"Joyce (R) vs Farnham (D)","Joyce (R) 30,763 (63.4%) · Farnham (D) 17,700 (36.5%) in Cambria."]
+ ["U.S. House 13",26.9,"Joyce (R) vs Farnham (D)","Joyce (R) 30,763 (63.4%) · Farnham (D) 17,700 (36.5%) in Cambria County."]
 ],0);
 raceFig("f14",[
  ["County executive",-22.8,"Hackel (D) vs Moore (R)","Hackel (D) 251,442 · Moore (R) 157,992. Hackel's fifth win, by 93,450 votes."],
- ["U.S. House 10, Macomb part",-7.5,"Hines (D) vs Bouchard (R)","Hines (D) 163,881 · Bouchard (R) 140,474 in the Macomb part. Hines won the seat, previously held by Republican John James (Wikipedia)."],
+ ["U.S. House 10, Macomb County part",-7.5,"Hines (D) vs Bouchard (R)","Hines (D) 163,881 · Bouchard (R) 140,474 in the Macomb County part. Hines won the seat, previously held by Republican John James (Wikipedia)."],
  ["State House 58",-5.3,"Manetta (D) vs Robinson (R)","Manetta (D) 21,070 · Robinson (R) 18,952. Manetta won by 2,118 votes."],
  ["Governor",-3.6,"Benson (D) vs James (R)","Benson (D) 213,325 (51.0%) · James (R) 198,261 (47.4%). Benson won statewide with 54.6%."],
  ["Secretary of state",-0.24,"Gilchrist (D) vs Forlini (R)","Gilchrist (D) 202,784 · Forlini (R) 201,781. A 1,003-vote margin."],
  ["Attorney general",-0.19,"Savit (D) vs Lloyd (R)","Savit (D) 199,306 · Lloyd (R) 198,542. A 764-vote margin."],
  ["U.S. Senate",1.8,"Rogers (R) vs El-Sayed (D)","Rogers (R) 209,039 (49.9%) · El-Sayed (D) 201,595 (48.2%). El-Sayed won statewide."],
- ["U.S. House 9, Macomb part",26.0,"McClain (R) vs Pooley (D)","McClain (R) 63,010 · Pooley (D) 36,546 in the Macomb part of the district."]
+ ["U.S. House 9, Macomb County part",26.0,"McClain (R) vs Pooley (D)","McClain (R) 63,010 · Pooley (D) 36,546 in the Macomb County part of the district."]
 ],3,function(rw){return rw[1]===-0.24?"D by 1,003 votes":rw[1]===-0.19?"D by 764 votes":fmt(rw[1]);});
 
 /* ---------- Figure 12: Burns vs top Democrat (drag) ---------- */
@@ -473,7 +473,7 @@ raceFig("f14",[
   holder.appendChild(ro);
 })();
 
-/* ---------- Figure 13: Cambria registration lead ---------- */
+/* ---------- Figure 13: Cambria County registration lead ---------- */
 (function(){
   if(!document.getElementById("f13"))return;
   var f13=document.getElementById("f13");
@@ -492,7 +492,7 @@ raceFig("f14",[
   if(!document.getElementById("f15"))return;
   var f15=document.getElementById("f15"),Y=["2010","2014","2018","2022","2026"],V=[65.8,69.0,67.2,61.5,61.4],VOTES=["174,245","179,041","231,389","229,940","251,442"];
   var rows=hbars(f15,Y.map(function(y,i){return {n:y,sub:VOTES[i]+" votes",v:V[i],label:V[i].toFixed(1)+"%",c:"var(--dem)"};}),100);
-  var texts=Y.map(function(y,i){var t="<b>"+y+":</b> Hackel won with "+V[i].toFixed(1)+"% ("+VOTES[i]+" votes)";if(i)t+=", "+(V[i]-V[i-1]>=0?"up ":"down ")+Math.abs(V[i]-V[i-1]).toFixed(1)+" points from "+Y[i-1];t+=".";if(i===4)t+=" Benson, the Democrat for governor, got 213,325 votes in Macomb, about 38,000 fewer.";return t;});
+  var texts=Y.map(function(y,i){var t="<b>"+y+":</b> Hackel won with "+V[i].toFixed(1)+"% ("+VOTES[i]+" votes)";if(i)t+=", "+(V[i]-V[i-1]>=0?"up ":"down ")+Math.abs(V[i]-V[i-1]).toFixed(1)+" points from "+Y[i-1];t+=".";if(i===4)t+=" Benson, the Democrat for governor, got 213,325 votes in Macomb County, about 38,000 fewer.";return t;});
   var sc,ro=readout();
   hint(f15,"Drag the slider or tap a year.");
   var pickFn=pickRows(f15,rows,function(i,user){ro.innerHTML=texts[i];if(user&&sc)sc.set(i);},4);
@@ -505,7 +505,7 @@ raceFig("f14",[
 (function(){
   var CR="https://censusreporter.org/profiles/";
   var P={
-   rob:{name:"Robeson",cr:CR+"05000US37155-robeson-county-nc/",
+   rob:{name:"Robeson County",cr:CR+"05000US37155-robeson-county-nc/",
     tiles:[["118,624","people (2024)"],["36.4","median age"],["$45,740","median household income"],["16.5%","adults with a bachelor's degree or more"],["78,440","registered voters"],["38.8%","voted in 2026"]],
     ages:[14,15,13,11,13,11,12,8,3],
     race:[["American Indian",37,"--k1"],["Black",24,"--k2"],["White",23,"--k3"],["Hispanic (any race)",12,"--k4"],["Two or more races",4,"--k5"],["Asian",1,"--k6"]],
@@ -514,17 +514,17 @@ raceFig("f14",[
       extra:{title:"Registered voters by race, Nov. 14, 2026",parts:[["American Indian",25561,"--k1"],["Black",18398,"--k2"],["White",19914,"--k3"],["Other, multiracial, Asian or Pacific Islander",4578,"--k5"],["Not stated",9989,"--k6"]],total:78440,note:"3,036 registered voters identify as Hispanic (any race). 39,065 are women, 31,560 men and 7,815 did not state."}},
     facts:[["County seat","Lumberton"],["Land area","947.3 sq mi"],["People per sq mi","125.2"],["Households","44,345"],["Below poverty line","23.6%"],["Per capita income","$22,675"],["High school grad or higher","81.8%"],["Foreign-born","7.1%"],["Veterans","5,077"],["Homes owner-occupied","67%"],["Median home value","$104,000"],["Women","52%"]],
     dist:[["U.S. House","7th and 8th districts","Both won by Republicans in 2026: Rouzer (7th), Harris (8th)"],["N.C. Senate","24th district","Britt (R) won by 225 votes; recount confirmed"],["N.C. House","46th and 47th districts","Jones (R) and Lowery (R) re-elected"],["County commission","8 members, single-member districts","Two Republican incumbents lost in 2026; a third seat is before the state board"]],
-    vsrc:'<a href="https://vt.ncsbe.gov/RegStat/Results/?date=11/14/2026">N.C. State Board of Elections registration statistics</a>; turnout from <a href="https://er.ncsbe.gov/enr/20261103/data/county.txt">N.C. State Board of Elections</a>; districts from <a href="https://er.ncsbe.gov/enr/20261103/data/results_78.txt">2026 Robeson results</a> and <a href="https://en.wikipedia.org/wiki/Robeson_County,_North_Carolina">Wikipedia</a>'},
-   cam:{name:"Cambria",cr:CR+"05000US42021-cambria-county-pa/",
+    vsrc:'<a href="https://vt.ncsbe.gov/RegStat/Results/?date=11/14/2026">N.C. State Board of Elections registration statistics</a>; turnout from <a href="https://er.ncsbe.gov/enr/20261103/data/county.txt">N.C. State Board of Elections</a>; districts from <a href="https://er.ncsbe.gov/enr/20261103/data/results_78.txt">2026 Robeson County results</a> and <a href="https://en.wikipedia.org/wiki/Robeson_County,_North_Carolina">Wikipedia</a>'},
+   cam:{name:"Cambria County",cr:CR+"05000US42021-cambria-county-pa/",
     tiles:[["130,108","people (2024)"],["45.8","median age"],["$61,786","median household income"],["25.4%","adults with a bachelor's degree or more"],["86,151","registered voters"],["56.6%","voted in 2026"]],
     ages:[10,12,11,10,12,12,16,11,6],
     race:[["White",89,"--k3"],["Two or more races",5,"--k5"],["Black",3,"--k2"],["Hispanic (any race)",2,"--k4"],["Asian",1,"--k6"]],
     edu:[5,43,27,15,10],inc:[40,33,23,4],
     reg:{title:"Voter registration by party, Nov. 16, 2026",parts:[["Democratic",29441,"--dem"],["No affiliation",8029,"--una"],["Other parties",2134,"--other"],["Republican",46547,"--rep"]],total:86151},
     facts:[["County seat","Ebensburg"],["Largest city","Johnstown"],["Land area","688 sq mi"],["People per sq mi","189.1"],["Households","58,011"],["Below poverty line","14.7%"],["Per capita income","$34,126"],["High school grad or higher","95.5%"],["Foreign-born","0.9%"],["Veterans","8,868"],["Homes owner-occupied","77%"],["Median home value","$127,200"]],
-    dist:[["U.S. House","13th district (whole county)","Joyce (R) re-elected"],["Pa. Senate","35th district (whole county)","Wayne Langerholc (R); no Cambria state Senate race on the 2026 county results"],["Pa. House","71st, 72nd and 73rd districts","Rigby (R) and Kephart (R) unopposed; Burns (D) re-elected"],["County commissioners","3 members","Republican majority"]],
+    dist:[["U.S. House","13th district (whole county)","Joyce (R) re-elected"],["Pa. Senate","35th district (whole county)","Wayne Langerholc (R); no Cambria County state Senate race on the 2026 county results"],["Pa. House","71st, 72nd and 73rd districts","Rigby (R) and Kephart (R) unopposed; Burns (D) re-elected"],["County commissioners","3 members","Republican majority"]],
     vsrc:'<a href="https://www.pollcheck.com/registration/pennsylvania/">PollCheck, from Pa. Department of State counts</a>; turnout from <a href="https://results.enr.clarityelections.com/PA/Cambria/127572/web.345435/#/summary">Cambria County</a>; districts from <a href="https://en.wikipedia.org/wiki/Cambria_County,_Pennsylvania">Wikipedia</a> and <a href="https://en.wikipedia.org/wiki/Pennsylvania%27s_13th_congressional_district">Pa. 13th district</a>'},
-   mac:{name:"Macomb",cr:CR+"05000US26099-macomb-county-mi/",
+   mac:{name:"Macomb County",cr:CR+"05000US26099-macomb-county-mi/",
     tiles:[["886,175","people (2024)"],["41.4","median age"],["$77,702","median household income"],["28.3%","adults with a bachelor's degree or more"],["734,542","registered voters"],["57.5%","voted in 2026"]],
     ages:[11,12,13,14,12,14,13,9,4],
     race:[["White",72,"--k3"],["Black",13,"--k2"],["Asian",6,"--k6"],["Two or more races",5,"--k5"],["Hispanic (any race)",3,"--k4"]],
@@ -579,32 +579,13 @@ raceFig("f14",[
 
 /* ---------- Presentation viewer ---------- */
 (function(){
-  var SL=[
-   ["Three Flipper Counties","Cover. Main takeaway: all three counties moved back from 2024, but only Robeson moved sharply from 2022. What changed there: more Democratic votes and fewer Republican ones."],
-   ["What changed since 2022","Robeson moved 18.1 points toward Democrats, Cambria 3.6 toward Democrats and Macomb 1.6 toward Republicans. The Republican edge in Robeson's U.S. Senate vote was 127 votes."],
-   ["Why did this happen?","Four explanations: votes cast, midterm habit, local names and reported local issues. County totals cannot prove why."],
-   ["How the research was done","Official election results, voter registration files, Census survey data, local news reports, and corrections and limits."],
-   ["The three counties","Photos with population and registered voters: Robeson 118,624 people and 78,440 voters; Cambria 130,108 and 86,151; Macomb 886,175 and 734,542."],
-   ["Eighteen years of margins","Line chart of winning margins from 2008 to 2026. The same numbers are in Figure 1 on this page."],
-   ["Presidential vote share","Line charts of Republican and Democratic share, 2008 to 2024. The same numbers are in Figure 2 on this page."],
-   ["Only Robeson broke the pattern","Arrows from 2022 to 2026. Robeson R +18.5 to R +0.4; Cambria R +17.0 to R +13.4; Macomb D +5.2 to D +3.6."],
-   ["Votes cast and turnout","Votes by party in 2022 and 2026, and 2026 turnout. The same numbers are in Figures 5 and 6 on this page."],
-   ["Registration was a weak guide","Robeson registration from 2012 to 2026, and registration compared with the vote. See Figures 8 and 9 on this page."],
-   ["Voters split their tickets","Sheriff Wilkins 74.6% and Cooper 48.6% in Robeson; Burns 58.4% in District 72 and Shapiro 42.4% in Cambria; Hackel 61.4% and Benson 51.0% in Macomb."],
-   ["Robeson: the largest swing","Courthouse photo and 2026 results by race. The same numbers are in Figure 10 on this page."],
-   ["Cambria: still Republican","Courthouse photo, 2026 results by race, and Burns compared with the top Democrat. See Figures 11 and 12 on this page."],
-   ["Macomb: a split ticket again","Mount Clemens photo and 2026 results by race. The same numbers are in Figure 14 on this page."],
-   ["Three different counties","Race and ethnicity, age, education, income and poverty. The same figures, apart from poverty, are charted in the county profiles; poverty is under More facts."],
-   ["How firm are the results?","Official: Robeson and Macomb. Settled: the Senate District 24 recount. Open when last reported: Robeson Commission District 6. Still to confirm: Cambria's certified totals."],
-   ["What this means","Use the last midterm as the baseline, look past registration, do not read 2026 as a forecast, use precinct data next, and recheck open items."],
-   ["Sources","Election offices, registration files, Census survey data, Wikipedia tables and local reporting."]
-  ];
+  var SL=[["Three Flipper Counties", "Title slide with photos of the three counties."], ["Five main takeaways", "Main takeaway and the five headlines."], ["The three counties", "Race, age, education, income and poverty in each county."], ["1. Republican performance of 2024 was not sustained", "Line chart of winning margins from 2008 to 2026."], ["2. Measured against the 2022 midterm, only Robeson County moved sharply", "Arrows from the 2022 margin to the 2026 margin."], ["Where the numbers come from", "Worked calculations for the shifts and percent changes."], ["3. Voters split their tickets for local leaders", "Bars comparing local Democrats with the top Democrat in each county."], ["4. Party registration is a weak guide to the vote in these counties", "Registration by party and registration compared with the vote."], ["5. Turnout was central in Robeson County", "Votes by party in 2022 and 2026 and turnout in 2026."], ["Robeson County, NC: the largest shift", "Photo and 2026 results by race."], ["Cambria County, PA: a small shift", "Photo and 2026 results by race."], ["Macomb County, MI: a split ticket", "Photo and 2026 results by race."], ["Why? What the evidence can and cannot show", "Theories with the strength of evidence for each."], ["A framework for the Democratic result in 2026", "Three-step framework tested against these counties."], ["What is settled, and what comes next", "Status of results and next research steps."], ["Sources", "List of sources."]];
   var img=document.getElementById("deckimg"),ti=document.getElementById("decktitle"),deck=document.getElementById("deck"),cur=0;
   if(!img)return;
   function src(i){return "slides/"+(i<9?"0":"")+(i+1)+".jpg";}
-  var sc=scrubber(document.getElementById("deckctl"),{n:18,labels:SL.map(function(_,i){return (i+1)+"/18";}),value:0,unit:"slide",aria:"Choose a slide",onChange:function(i){
-    cur=i;img.src=src(i);img.alt="Slide "+(i+1)+": "+SL[i][0]+". "+SL[i][1];ti.textContent="Slide "+(i+1)+" of 18: "+SL[i][0];
-    if(i>0&&i<17)(new Image()).src=src(i+1);
+  var sc=scrubber(document.getElementById("deckctl"),{n:SL.length,labels:SL.map(function(_,i){return (i+1)+"/18";}),value:0,unit:"slide",aria:"Choose a slide",onChange:function(i){
+    cur=i;img.src=src(i);img.alt="Slide "+(i+1)+": "+SL[i][0]+". "+SL[i][1];ti.textContent="Slide "+(i+1)+" of "+SL.length+": "+SL[i][0];
+    if(i>0&&i<SL.length-1)(new Image()).src=src(i+1);
   }});
   deck.addEventListener("keydown",function(e){if(e.target!==deck)return;if(e.key==="ArrowRight"){e.preventDefault();sc.set(cur+1);}if(e.key==="ArrowLeft"){e.preventDefault();sc.set(cur-1);}});
   var x0=null;img.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
