@@ -170,6 +170,7 @@ table.grid td.na{background:var(--band);color:var(--ink-2);font-weight:400;font-
 .sbar{display:flex;height:36px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
 .sbar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.84rem;color:var(--on);white-space:nowrap;overflow:hidden;min-width:0}
 .sbar .D{background:var(--dem)} .sbar .R{background:var(--rep)} .sbar .O{background:var(--other)} .sbar .U{background:var(--una);color:#1b1400}
+.svals{display:block;font-size:.82rem;color:var(--ink-2);margin-top:3px;font-variant-numeric:tabular-nums}
 .sgroup{font-family:var(--display);font-weight:800;color:var(--c);margin-top:10px}
 @media (max-width:560px){.srow{grid-template-columns:1fr}}
 
@@ -1023,15 +1024,19 @@ function explore(host,rows,texts,init,hintText){
 
 /* stacked bars helper (returns non-group rows) */
 function stacked(host,rows){
-  var out=[];
+  var out=[],segs=[];
   rows.forEach(function(r){
     if(r.group){var g=h("div","sgroup",r.group);g.style.setProperty("--c","var(--"+r.c+")");host.appendChild(g);return;}
     var row=h("div","srow"),lab=h("div","lab",r.n);if(r.sub)lab.appendChild(h("small",null,r.sub));row.appendChild(lab);
     var bar=h("div","sbar"),aria=[];
-    r.parts.forEach(function(p){var d=h("div",p[0],p[1]>=8?p[2]+" "+p[1].toFixed(1)+"%":"");d.style.flex="0 0 calc("+p[1]+"% - 2px)";bar.appendChild(d);aria.push(p[2]+" "+p[1].toFixed(1)+"%");});
-    bar.setAttribute("aria-label",aria.join(", "));
-    row.appendChild(bar);host.appendChild(row);out.push(row);
+    r.parts.forEach(function(p){var pc=p[1].toFixed(1)+"%",d=h("div",p[0]);d.style.flex="0 0 calc("+p[1]+"% - 2px)";bar.appendChild(d);segs.push([d,p[2]+" "+pc,pc]);aria.push(p[2]+" "+pc);});
+    bar.setAttribute("aria-hidden","true");
+    var wrap=h("div");wrap.style.minWidth="0";wrap.appendChild(bar);wrap.appendChild(h("small","svals",aria.join(" · ")));
+    row.appendChild(wrap);host.appendChild(row);out.push(row);
   });
+  /* Show the longest label that fits its segment; every value is also written under the bar. */
+  function fit(){segs.forEach(function(q){var d=q[0],r=document.createRange();[q[1],q[2],""].some(function(s){d.textContent=s;if(!s)return true;r.selectNodeContents(d);return r.getBoundingClientRect().width<=d.clientWidth-6;});});}
+  fit();redraws.push(fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   return out;
 }
 
